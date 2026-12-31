@@ -1,0 +1,23 @@
+{
+  "gpu_name": "Tesla T4",
+  "compute_capability": "7.5",
+  "sm_count": 40,
+  "l2_cache_bytes": 4194304,
+  "cuda_runtime_version": 13000,
+  "cuda_driver_version": 13000,
+  "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+  "source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+  "rounds": 1000,
+  "warmup": 20,
+  "seed": 42,
+  "fg_kb": 2048,
+  "fg_passes": 64,
+  "fg_blocks": 16,
+  "bg_mb": 64,
+  "bg_passes": 8,
+  "bg_blocks": 24,
+  "threads": 256,
+  "partial_overlap_threshold_pct": 95,
+  "rejected_trials": 0,
+  "csv_path": "stage4_main_seed42.csv"
+}

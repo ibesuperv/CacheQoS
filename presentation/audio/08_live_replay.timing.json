@@ -1,0 +1,54 @@
+{
+  "id": "08_live_replay",
+  "duration_sec": 54.312,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 3.3946079,
+      "end_sec": 3.4946079,
+      "text": "Let's watch actual silicon data play out round by round!"
+    },
+    {
+      "start_sec": 3.4446079,
+      "duration_sec": 5.9803922,
+      "end_sec": 9.4250001,
+      "text": "You are seeing 150 real paired rounds from stage4 main seed 42 on our Tesla T4."
+    },
+    {
+      "start_sec": 9.4250001,
+      "duration_sec": 9.9509805,
+      "end_sec": 19.3759806,
+      "text": "On the left, 16 cyan Foreground SMs and 24 amber Background SMs run simultaneously with zero shared SMs and 100 percent temporal overlap."
+    },
+    {
+      "start_sec": 19.3759807,
+      "duration_sec": 5.6004903,
+      "end_sec": 24.976471,
+      "text": "On the right, look at those bars: Foreground Solo finishes in 1.68 milliseconds."
+    },
+    {
+      "start_sec": 24.976471,
+      "duration_sec": 4.5465687,
+      "end_sec": 29.5230397,
+      "text": "DEFAULT and STORE C S sit stuck at 4.13 milliseconds."
+    },
+    {
+      "start_sec": 29.5230397,
+      "duration_sec": 9.4485295,
+      "end_sec": 38.9715692,
+      "text": "Now keep your eyes on the cyan LOAD C S bar \u2014 it constantly jumps between 3.3 milliseconds and red tail-spike alerts over 4.1 milliseconds!"
+    },
+    {
+      "start_sec": 38.9715693,
+      "duration_sec": 5.6985295,
+      "end_sec": 44.6700988,
+      "text": "So even though its median drops, its 95th-percentile tail latency stays just as bad as DEFAULT."
+    },
+    {
+      "start_sec": 44.6700988,
+      "duration_sec": 9.6568629,
+      "end_sec": 54.3269617,
+      "text": "Meanwhile, the emerald BOTH C S bar stays rock-steady around 2.66 milliseconds \u2014 cutting both median AND tail latency by about 35 percent!"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "14_colab_walkthrough",
+  "duration_sec": 57.432,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 1.9117647,
+      "end_sec": 2.0117647,
+      "text": "Want to run this yourself for free?"
+    },
+    {
+      "start_sec": 1.9617647,
+      "duration_sec": 2.3039216,
+      "end_sec": 4.2656863,
+      "text": "You don't need to upload any zip files!"
+    },
+    {
+      "start_sec": 4.2656863,
+      "duration_sec": 9.019608,
+      "end_sec": 13.2852943,
+      "text": "Just upload one notebook \u2014 Cache QoS Fresh Run dot I-P-Y-N-B \u2014 into Google Colab, switch Runtime to Tesla T4 GPU, and hit Run all."
+    },
+    {
+      "start_sec": 13.2852943,
+      "duration_sec": 7.009804,
+      "end_sec": 20.2950983,
+      "text": "Cell 1 optionally mounts Google Drive so results survive disconnects and checks nvidia S-M-I and N-V-C-C."
+    },
+    {
+      "start_sec": 20.2950984,
+      "duration_sec": 10.0367648,
+      "end_sec": 30.3318632,
+      "text": "Cell 2 writes all four verbatim CUDA files plus analyze and export dot P-Y straight from embedded text and verifies their exact SHA-256 hashes."
+    },
+    {
+      "start_sec": 30.3318633,
+      "duration_sec": 9.6323531,
+      "end_sec": 39.9642164,
+      "text": "Cell 3 compiles for S M 75 and runs cue-obj-dump to assert L-D-G dot E dot E-F dot sys and S-T-G dot E dot E-F dot sys exist."
+    },
+    {
+      "start_sec": 39.9642164,
+      "duration_sec": 7.5735295,
+      "end_sec": 47.5377459,
+      "text": "Cell 4 gives one toggle: FAST DEMO runs in about 68 seconds, while FULL CONFIRM reproduces all 22 runs."
+    },
+    {
+      "start_sec": 47.5377459,
+      "duration_sec": 9.9019609,
+      "end_sec": 57.4397068,
+      "text": "Cell 5 exports dashboard data dot json \u2014 and Cell 6 renders the exact sanity plots you see right here from our verified December 19th live T4 run!"
+    }
+  ]
+}

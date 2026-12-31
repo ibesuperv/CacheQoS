@@ -1,0 +1,42 @@
+{
+  "id": "16_cheatsheet",
+  "duration_sec": 43.608,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 10.4668273,
+      "end_sec": 10.5668273,
+      "text": "Final 30 second team cheat sheet: 1, \u0c95\u0ccd\u0caf\u0cbe\u0cb6\u0ccd \u0c95\u0ccd\u0caf\u0cc2 \u0c93 \u0c8e\u0cb8\u0ccd Tesla T4 \u0cae\u0cc7\u0cb2\u0cc6 \u0caa\u0cbf \u0c9f\u0cbf \u0c8e\u0c95\u0ccd\u0cb8\u0ccd \u0ca1\u0cbe\u0c9f\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd streaming hints use \u0cae\u0cbe\u0ca1\u0cbf concurrent \u0c8e\u0cb2\u0ccd \u0c9f\u0cc1 contention \u0c95\u0ca1\u0cbf\u0cae\u0cc6 \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6."
+    },
+    {
+      "start_sec": 10.5168273,
+      "duration_sec": 5.4447117,
+      "end_sec": 15.961539,
+      "text": "2, \u0ca1\u0cbe\u0c9f\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 evict first hint \u2014 hard cache isolation \u0c85\u0c82\u0ca4 \u0caf\u0cbe\u0cb5\u0cbe\u0c97\u0ccd\u0cb2\u0cc2 \u0cb9\u0cc7\u0cb3\u0cac\u0cc7\u0ca1\u0cbf!"
+    },
+    {
+      "start_sec": 15.961539,
+      "duration_sec": 11.5625004,
+      "end_sec": 27.5240394,
+      "text": "3, Half \u0c8e\u0cb2\u0ccd \u0c9f\u0cc1 \u0c8e\u0cab\u0ccd \u0c9c\u0cbf plus write active \u0cac\u0cbf \u0c9c\u0cbf \u0c87\u0ca6\u0ccd\u0cb0\u0cc6, \u0cac\u0ccb\u0ca4\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd use \u0cae\u0cbe\u0ca1\u0cbf \u2014 P50 \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 P95 \u0c8e\u0cb0\u0ca1\u0cc1 35 percent cut, 1 millisecond head start \u0c85\u0cb2\u0ccd\u0cb2\u0cc2 plus 9 percent gain!"
+    },
+    {
+      "start_sec": 27.5240394,
+      "duration_sec": 6.0697117,
+      "end_sec": 33.5937511,
+      "text": "4, \u0c8e\u0cab\u0ccd \u0c9c\u0cbf 4 megabytes \u0c85\u0ca5\u0cb5\u0cbe \u0c9c\u0cbe\u0cb8\u0ccd\u0ca4\u0cbf, \u0c85\u0ca5\u0cb5\u0cbe reuse heavy \u0cac\u0cbf \u0c9c\u0cbf \u0c87\u0ca6\u0ccd\u0cb0\u0cc6, \u0ca1\u0cbe\u0c9f\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd avoid \u0cae\u0cbe\u0ca1\u0cbf."
+    },
+    {
+      "start_sec": 33.5937512,
+      "duration_sec": 6.5144233,
+      "end_sec": 40.1081745,
+      "text": "5, \u0c87\u0ca6\u0cc1 single device T4 study \u0cae\u0cbe\u0ca4\u0ccd\u0cb0; next best step \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 full \u0c8e\u0cb2\u0ccd \u0c9f\u0cc1 flush between trials."
+    },
+    {
+      "start_sec": 40.1081745,
+      "duration_sec": 3.4495193,
+      "end_sec": 43.5576938,
+      "text": "Thanks team \u2014 \u0c88 video \u0ca8 \u0c8e\u0cb2\u0ccd\u0cb2\u0cb0\u0cbf\u0c97\u0cc2 share \u0cae\u0cbe\u0ca1\u0cbf!"
+    }
+  ]
+}

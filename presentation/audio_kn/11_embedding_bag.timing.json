@@ -1,0 +1,36 @@
+{
+  "id": "11_embedding_bag",
+  "duration_sec": 41.136,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 4.6014424,
+      "end_sec": 4.7014424,
+      "text": "Okay, synthetic loops \u0c86\u0caf\u0ccd\u0ca4\u0cc1 \u2014 real AI workload \u0cae\u0cc7\u0cb2\u0cc6 work \u0c86\u0c97\u0cc1\u0ca4\u0ccd\u0ca4\u0cbe?"
+    },
+    {
+      "start_sec": 4.6514424,
+      "duration_sec": 10.5889426,
+      "end_sec": 15.240385,
+      "text": "\u0ca8\u0cbe\u0cb5\u0cc1 \u0ca1\u0cbf \u0c8e\u0cb2\u0ccd \u0c86\u0cb0\u0ccd \u0c8e\u0c82 recommendation model \u0ca4\u0cb0 \u0c8e\u0cab\u0ccd \u0caa\u0cbf thirty two Embedding Bag sum kernel run \u0cae\u0cbe\u0ca1\u0cbf\u0ca6\u0ccd\u0cb5\u0cbf \u2014 2 megabyte table, 256 kilobyte indices, 512 kilobyte output."
+    },
+    {
+      "start_sec": 15.2403851,
+      "duration_sec": 4.7956732,
+      "end_sec": 20.0360583,
+      "text": "Solo 72 microseconds, contention \u0c9c\u0cca\u0ca4\u0cc6 92 microseconds."
+    },
+    {
+      "start_sec": 20.0360584,
+      "duration_sec": 6.0817309,
+      "end_sec": 26.1177893,
+      "text": "\u0c8e\u0cb2\u0ccd\u0cb2 4 confirmation runs \u0c85\u0cb2\u0ccd\u0cb2\u0cbf \u0cac\u0ccb\u0ca4\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd 5.4 to 6.4 percent faster!"
+    },
+    {
+      "start_sec": 26.1177894,
+      "duration_sec": 14.975962,
+      "end_sec": 41.0937514,
+      "text": "Right side Head Start control \u0ca4\u0cc1\u0c82\u0cac\u0cbe interesting: \u0cac\u0cbf \u0c9c\u0cbf \u0ca8 1 millisecond \u0cae\u0cc1\u0c82\u0c9a\u0cc6 start \u0cae\u0cbe\u0ca1\u0cbf\u0ca6\u0cbe\u0c97, \u0cb2\u0ccb\u0ca1\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cb8\u0ccd\u0c9f\u0ccb\u0cb0\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd \u0c8e\u0cb0\u0ca1\u0cc1 0 percent \u0c97\u0cc6 collapse \u0c86\u0c97\u0cc1\u0ca4\u0ccd\u0ca4\u0cb5\u0cc6 \u2014 \u0c86\u0ca6\u0ccd\u0cb0\u0cc6 \u0cac\u0ccb\u0ca4\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd still 8.9 to 9.1 percent gain hold \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6!"
+    }
+  ]
+}

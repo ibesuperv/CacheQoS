@@ -1,0 +1,932 @@
+\documentclass[12pt,a4paper]{report}
+
+% ----- preamble -----
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Page Layout
+\usepackage[a4paper]{geometry}
+\geometry{left=0.75in, right=0.75in, top=1in, bottom=1in}
+
+% Text Justification and Spacing Quality
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+\emergencystretch=3em
+\raggedbottom
+
+% Graphics
+\usepackage{graphicx}
+\usepackage{float}
+\graphicspath{{figures/}{./}}
+
+% Tables
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+
+% Chapter and Section Formatting
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+    {\normalfont\large\bfseries}
+    {\chaptertitlename\ \thechapter}
+    {10pt}
+    {\centering\large}
+\titlespacing*{\chapter}{0pt}{-25pt}{14pt}
+
+% Header and Footer
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{plain}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Hyperlinks
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% Lists
+\usepackage{enumitem}
+
+% Code Listings
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    showstringspaces=false,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny,
+    aboveskip=6pt,
+    belowskip=6pt,
+    tabsize=2
+}
+
+% Caption formatting
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{subcaption}
+
+% Diagrams
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usetikzlibrary{positioning, arrows.meta, shadows, shapes.symbols}
+
+% ----- metadata -----
+\newcommand{\ProjectTitle}{CacheQoS: An Empirical Study of Load/Store Streaming Hints for Concurrent GPU Interference Mitigation}
+\newcommand{\ReportType}{Project Report}
+\newcommand{\Institution}{RV COLLEGE OF ENGINEERING\textsuperscript{\textregistered}, BENGALURU-560059}
+\newcommand{\InstitutionName}{R. V. College of Engineering, Bengaluru}
+\newcommand{\InstitutionAffiliation}{Autonomous Institution Affiliated to VTU, Belagavi}
+\newcommand{\Department}{Department of Computer Science and Engineering}
+\newcommand{\DepartmentShort}{Dept. of CSE, RVCE}
+\newcommand{\InstitutionLogo}{rvce.png}
+\newcommand{\CourseName}{Parallel Architecture and GPU Programming}
+\newcommand{\CourseCode}{CS372IA}
+\newcommand{\Semester}{7th Semester}
+\newcommand{\AcademicYear}{2026--2027}
+\newcommand{\GuideName}{Dr. Manonmani S}
+\newcommand{\GuideDesignation}{Associate Professor}
+\newcommand{\GuideDepartment}{Dept. of CSE, RV College of Engineering}
+\newcommand{\StudentList}{%
+  \Student{Subramani M}{1RV23CS247}%
+}
+
+\newcommand{\safeimage}[2]{\IfFileExists{#2}{\includegraphics[width=#1]{#2}}{%
+  \IfFileExists{figures/#2}{\includegraphics[width=#1]{figures/#2}}{%
+  \IfFileExists{paper/figures/#2}{\includegraphics[width=#1]{paper/figures/#2}}{%
+  \IfFileExists{results/plots/#2}{\includegraphics[width=#1]{results/plots/#2}}{%
+  \IfFileExists{media/#2}{\includegraphics[width=#1]{media/#2}}{%
+  \fbox{\parbox{0.6\linewidth}{\centering Missing image: \texttt{\detokenize\expandafter{#2}}}}}}}}}}
+
+\begin{document}
+\justifying
+\pagenumbering{Alph}
+
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=1.2pt]
+      ([xshift=0.45in,yshift=-0.45in]current page.north west)
+      rectangle
+      ([xshift=-0.45in,yshift=0.45in]current page.south east);
+    \draw[line width=0.5pt]
+      ([xshift=0.5in,yshift=-0.5in]current page.north west)
+      rectangle
+      ([xshift=-0.5in,yshift=0.5in]current page.south east);
+  \end{tikzpicture}%
+}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\begin{center}
+
+\textbf{\Large \Institution}\\[0.3cm]
+\textbf{(\InstitutionAffiliation)}\\[0.5cm]
+\textbf{\MakeUppercase{\Department}}\\[0.9cm]
+
+\safeimage{0.25\textwidth}{\InstitutionLogo}\\[0.8cm]
+
+\textbf{\LARGE \ProjectTitle}\\[0.5cm]
+\textbf{\Large \ReportType}\\[0.9cm]
+
+\textbf{Submitted by}\\[0.3cm]
+\begingroup
+\newcommand{\Student}[2]{\textbf{#1} & #2 \\}
+\begin{tabular}{ll}
+\StudentList
+\end{tabular}
+\endgroup
+\vspace{0.9cm}
+
+\textbf{\MakeUppercase{\CourseName} (\CourseCode)}\\[0.5cm]
+
+\textbf{Under the Guidance of}\\[0.3cm]
+\textbf{\GuideName}\\
+\GuideDesignation\\
+\GuideDepartment\\[0.2cm]
+
+\textbf{Academic Year \AcademicYear}
+
+\end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ============================================================
+% CERTIFICATE PAGE
+% ============================================================
+\newpage
+\thispagestyle{empty}
+
+\begin{center}
+\textbf{\Large \Institution}\\[0.3cm]
+\textbf{(\InstitutionAffiliation)}\\[0.3cm]
+\textbf{\MakeUppercase{\Department}}\\[0.8cm]
+
+\safeimage{0.18\textwidth}{\InstitutionLogo}\\[0.5cm]
+
+\textbf{\Large CERTIFICATE}\\[0.6cm]
+\end{center}
+
+\noindent Certified that the project work titled \textbf{``\ProjectTitle''} has been carried out by \textbf{Subramani M (1RV23CS247)}, a bonafide student of RV College of Engineering, Bengaluru, and submitted in partial fulfillment for the Internal Assessment of Course: \textbf{\MakeUppercase{\CourseName} (\CourseCode)} during the year \AcademicYear. It is certified that all corrections/suggestions indicated for the Internal Assessment have been incorporated in the report.
+
+\vspace{1.6cm}
+
+\noindent\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+Signature of Faculty In-charge & Head of the Department \\
+& \DepartmentShort
+\end{tabular*}
+
+\vspace{1.4cm}
+
+\noindent\textbf{External Examination}\\[0.5cm]
+\begin{tabular}{@{}p{0.6\textwidth}p{0.35\textwidth}@{}}
+\textbf{Name of Examiners} & \textbf{Signature with date}\\[0.5cm]
+1. & \\[0.5cm]
+2. & 
+\end{tabular}
+
+\clearpage
+\pagenumbering{roman}
+
+% ============================================================
+% DECLARATION PAGE
+% ============================================================
+\begin{center}
+\textbf{\Large \Institution}\\[0.25cm]
+\textbf{(\InstitutionAffiliation)}\\[0.3cm]
+\textbf{\MakeUppercase{\Department}}\\[0.8cm]
+\safeimage{0.18\textwidth}{\InstitutionLogo}\\[0.5cm]
+\textbf{\Large DECLARATION}\\[0.6cm]
+\end{center}
+
+\noindent I, \textbf{Subramani M (1RV23CS247)}, student of Seventh Semester B.E., Computer Science and Engineering, R.V. College of Engineering, Bengaluru, hereby declare that the project work titled \textbf{``\ProjectTitle''} has been carried out by me and submitted in partial fulfillment for the Internal Assessment of Course: \textbf{\MakeUppercase{\CourseName} (\CourseCode)} during the year \AcademicYear. I declare that the matter embodied in this report has not been submitted to any other university or institution for the award of any other degree or diploma.
+
+\vspace{1.4cm}
+
+\noindent\textbf{Place:} Bengaluru \hfill \textbf{Signature}\\[0.3cm]
+\noindent\textbf{Date:}
+
+\vspace{0.8cm}
+
+\noindent\begin{tabular}{@{}p{0.65\textwidth}p{0.3\textwidth}@{}}
+1. Subramani M & \\
+\end{tabular}
+
+\clearpage
+% ============================================================
+% ACKNOWLEDGEMENT
+% ============================================================
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+Any achievement, scholastic or otherwise, does not depend solely on individual effort but on the guidance, encouragement, and cooperation of many people. I take this opportunity to thank them all.
+
+I would like to express my sincere gratitude to \textbf{Dr. Subramanya K N}, Principal, RVCE, for his moral support, encouragement, and for providing an inspiring academic environment towards completing this project. My sincere thanks to \textbf{Dr. Ramakanth Kumar P}, Professor and Dean CSE Cluster, RVCE, and to \textbf{Dr. Shanta Rangaswamy}, Professor and Head, Department of CSE, RVCE, for their constant support, encouragement, and institutional facilities.
+
+I am deeply indebted to my guide, \textbf{\GuideName}, \GuideDesignation, Department of CSE, RVCE, for wholehearted support, technical discussion, and invaluable advice throughout the design, implementation, validation, and documentation of this project.
+
+I acknowledge the GPU systems and open-source communities behind NVIDIA CUDA Toolkit 13.0, PTX, Google Colab, Python (NumPy, SciPy, Pandas, and Matplotlib), React, Vite, Tailwind CSS, and Recharts, as well as the authors of the GPU cache-bypassing, multi-tenant QoS, and recommendation-system literature on which this empirical study builds. Last but not the least, I thank my parents, the faculty and staff of the Department of Computer Science and Engineering, and my friends for their constant support.
+
+\clearpage
+% ============================================================
+% ABSTRACT
+% ============================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Co-locating latency-sensitive foreground kernels and throughput-oriented background kernels on nonblocking CUDA streams improves GPU utilization, yet shared L2 cache contention severely degrades foreground latency on GPUs without hardware cache partitioning such as the NVIDIA Tesla~T4 (\texttt{sm\_75}, 40 SMs, 4,096~KiB L2). This project presents \textbf{CacheQoS}, an ISA-verified $2 \times 2$ factorial study evaluating four background PTX streaming-hint policies---\texttt{DEFAULT} (\texttt{.ca/.wb}), \texttt{LOAD\_CS} (\texttt{.cs/.wb}), \texttt{STORE\_CS} (\texttt{.ca/.cs}), and \texttt{BOTH\_CS} (\texttt{.cs/.cs})---across four standalone CUDA~C++ binaries compiled with \texttt{nvcc -O2 -arch=sm\_75}. Disassembly via \texttt{cuobjdump} confirms that \texttt{.cs} loads and stores lower to Turing evict-first instructions (\texttt{LDG.E.EF.SYS} and \texttt{STG.E.EF.SYS}), which act strictly as microarchitectural hints rather than guaranteed cache isolation.
+
+Across 22 SHA-256-verified confirmation runs (51,300 valid records, 0 rejected, 102/102 files verified), \texttt{BOTH\_CS} cuts both median (P50) and tail (P95) foreground latency by $+35.02\%$ to $+35.65\%$ on the primary 100\%-write synthetic benchmark ($n=1{,}000$/seed, three seeds) and raises effective logical background throughput from 95.18--96.51 to 103.18--104.53~GB/s, whereas \texttt{STORE\_CS} is neutral and \texttt{LOAD\_CS} leaves P95 near baseline. A 0\%-write negative control removes the interaction, while FP32 Embedding-Bag ($+5.37\%$ to $+6.40\%$; $+8.90\%$ to $+9.08\%$ with a 1~ms head-start), boundary probes (4~MiB FG regression, 1~MiB reuse loss), and a cross-trial L2 carryover audit define clear applicability limits. Deliverables include a zero-upload Google Colab notebook (verified live in 68.2~s) and an offline React/Recharts studio.
+
+\clearpage
+\ClearShipoutPictureBG
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\newcommand{\chapterhf}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\textit{\ProjectTitle}}%
+  \fancyhead[R]{\footnotesize\textit{\CourseCode}}%
+  \fancyfoot[L]{\footnotesize\DepartmentShort}%
+  \fancyfoot[C]{\footnotesize\AcademicYear}%
+  \fancyfoot[R]{\footnotesize Page \thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+}
+\pagestyle{fancy}
+\chapterhf
+\fancypagestyle{plain}{\chapterhf}
+
+% ============================================================
+% CHAPTER 1: INTRODUCTION
+% ============================================================
+\chapter{Introduction}
+
+\section{Background}
+Modern GPU deployments frequently execute multiple independent CUDA streams concurrently to maximize Streaming Multiprocessor (SM) utilization across cloud inference, scientific computing, and multi-tenant workloads \cite{chen2017prophet,elvinger2025socc}. When a latency-sensitive foreground (FG) kernel shares a GPU with a throughput-oriented background (BG) kernel, both compete across shared hardware resources even if they occupy completely disjoint sets of SMs \cite{jog2015memsys,wang2017isca}. On datacenter accelerators without hardware L2 cache partitioning or Multi-Instance GPU (MIG) support---such as the widely deployed NVIDIA Turing Tesla~T4 (\texttt{sm\_75}, 40 SMs, 4,096~KiB unified L2, \texttt{persistingL2CacheMaxSize = 0}) \cite{jia2019turing}---a streaming background kernel reading and writing tens of megabytes repeatedly evicts a cache-resident foreground working set from L2, increasing foreground latency by nearly $2.5\times$.
+
+Prior GPU Quality-of-Service (QoS) research has proposed hardware cache partitioning, memory-request prioritization, and warp-scheduler throttling \cite{jog2015memsys,wang2017isca,xie2015hpca,li2015sc}, all of which require microarchitectural extensions absent on commodity Turing cards. In software, NVIDIA's Parallel Thread Execution (PTX) instruction set provides per-instruction cache modifiers, including the streaming hint \texttt{.cs} for global loads (\texttt{ld.global.cs}) and stores (\texttt{st.global.cs}), signaling that data is unlikely to be reused and may be evicted early \cite{nvidia_ptx}. Because PTX specifies \texttt{.cs} strictly as a performance hint rather than a guaranteed cache bypass or hard partition, its practical impact during two-stream concurrent execution---and specifically whether load and store hints combine additively or interactively---must be verified directly on real silicon.
+
+\section{Problem Statement}
+Design, implement, ISA-verify, benchmark, and audit a reproducible $2 \times 2$ factorial CUDA study on an NVIDIA Tesla~T4 (\texttt{sm\_75}) measuring the separate and joint effects of background PTX streaming hints (\texttt{ld.global.cs} and \texttt{st.global.cs}) on concurrent foreground latency, tail behavior (P95), and effective logical background throughput across synthetic, write-pressure-controlled, FP32 Embedding-Bag, and boundary-regime workloads, packaged with a zero-upload Google Colab notebook and an offline interactive telemetry application.
+
+\section{Objectives}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item Implement four identical-work background cache-hint policies (\texttt{DEFAULT}, \texttt{LOAD\_CS}, \texttt{STORE\_CS}, \texttt{BOTH\_CS}) via compile-time C++17 \texttt{if constexpr} inline PTX templates across four standalone \texttt{sm\_75} CUDA binaries.
+\item Verify emitted PTX and lowered Turing SASS via \texttt{cuobjdump} to confirm \texttt{.cs} lowers to \texttt{LDG.E.EF.SYS} and \texttt{STG.E.EF.SYS}.
+\item Measure concurrent execution on two nonblocking streams using randomized 9-mode rounds, exact CPU reference checks outside timing, and \texttt{\%globaltimer}/\texttt{\%smid} telemetry.
+\item Evaluate write-pressure (0/25/100\%), FP32 Embedding-Bag with 0/1,000~$\mu$s head-starts, and exploratory capacity/reuse failure boundaries (512~KiB--8~MiB FG; 1~MiB BG).
+\item Audit SHA-256 integrity and carryover artifacts, and package a zero-upload Colab notebook (\texttt{colab/}) plus offline React/Recharts studio (\texttt{frontend/}).
+\end{enumerate}
+
+\section{Scope and Contributions}
+This is a single-device empirical study scoped to the tested NVIDIA Tesla~T4 (\texttt{sm\_75}) kernels; PTX \texttt{.cs}/\texttt{.ca}/\texttt{.wb} are strictly cache hints, never L2 bypass or hardware isolation. Contributions:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{ISA-verified $2 \times 2$ study:} Four standalone CUDA binaries, 198/198 exact CPU checks, SASS verification, and 22 frozen runs (51,300 valid rows, 0 rejects).
+\item \textbf{Super-additive interaction:} Paired contrast $\Delta_{\mathrm{int}}$ showing \texttt{BOTH\_CS} cuts P50 and P95 by $\approx 35\%$ under write-active contention, unlike neutral \texttt{STORE\_CS} or tail-unstable \texttt{LOAD\_CS}.
+\item \textbf{Controls and forensic audit:} Clean 0\%-write null control, head-start controls, 4~MiB FG / 1~MiB BG limits, and an unflushed inter-trial L2 carryover audit.
+\item \textbf{Reproducibility tooling:} 102/102 SHA-256 archive (\texttt{OLD/\allowbreak CacheQoS\_\allowbreak Final\_\allowbreak T4.zip}), zero-upload Colab notebook (\texttt{colab/\allowbreak CacheQoS\_\allowbreak Fresh\_\allowbreak Run.ipynb}), and offline React studio (\texttt{frontend/}).
+\end{itemize}
+
+\section{Study Overview and Design Principles}
+C++ templates separate cache policy from compute logic so loop counts, instructions, launch geometry (16 FG $\times$ 256, 24 BG $\times$ 256 on 40 SMs), and addresses match across policies. Confirmation data (51,300 rows) remain strictly separate from smoke (45 rows), archived live-demo (900 rows), and Colab verification (1,575 rows) runs.
+
+% ============================================================
+% CHAPTER 2: BACKGROUND AND LITERATURE
+% ============================================================
+\chapter{Background and Literature}
+
+\section{GPU Multi-Stream Sharing and Turing Memory Hierarchy}
+CUDA exposes asynchronous work submission through streams; creating two streams with \texttt{cudaStreamNonBlocking} permits the GPU hardware scheduler to co-schedule blocks from both kernels simultaneously across available SMs. The NVIDIA Tesla~T4 (\texttt{sm\_75}) contains 40 Turing SMs, each equipped with a private unified L1 data cache/shared memory, backed by a single shared 4,096~KiB (4~MiB) L2 cache and 15,360~MiB of GDDR6 DRAM \cite{jia2019turing}. When FG launches 16 blocks and BG launches 24 blocks ($16 + 24 = 40$ blocks), every SM can host one resident block without SM sharing (0 shared SMs). Interference therefore arises strictly downstream in the shared L2 cache, memory controllers, and off-chip DRAM channels.
+
+\section{PTX Cache Operators and Lowering to Turing SASS}
+During compilation via \texttt{nvcc}, CUDA~C++ kernels translate first to PTX virtual assembly and subsequently to architecture-specific Turing SASS machine code. PTX defines explicit cache operators for global loads and stores \cite{nvidia_ptx}:
+\begin{itemize}[itemsep=2pt,topsep=3pt]
+\item \textbf{\texttt{ld.global.ca}} (cache at all levels, default) and \textbf{\texttt{st.global.wb}} (write-back at coherent levels, default) allocate and update lines under standard replacement priority.
+\item \textbf{\texttt{ld.global.cg}} (cache at global level) bypasses SM-private L1 and caches at L2, isolating shared L2 residency effects from private L1 behavior. We apply \texttt{.cg} to foreground reads.
+\item \textbf{\texttt{ld.global.cs}} and \textbf{\texttt{st.global.cs}} (cache streaming) hint that accessed lines are likely single-use and should be prioritized for early eviction. On Turing (\texttt{sm\_75}), \texttt{nvcc} lowers \texttt{.cs} to \texttt{LDG.E.EF.SYS} and \texttt{STG.E.EF.SYS}, where \texttt{.EF} selects the hardware evict-first policy.
+\end{itemize}
+
+\section{Related Work}
+Single-application GPU cache bypassing was explored by Jia et al.\ \cite{jia2012ics}, who demonstrated demand-fetched cache thrashing under high warp concurrency, and by Xie et al.\ \cite{xie2015hpca} and Li et al.\ \cite{li2015sc}, who proposed static/dynamic and locality-driven bypassing schemes in simulation. Unlike single-kernel throughput studies, CacheQoS investigates two-stream concurrent interference on commodity silicon using standard PTX hints.
+
+Multi-application GPU interference was characterized by Jog et al.\ \cite{jog2015memsys}, while Wang et al.\ \cite{wang2017isca} proposed hardware QoS partitioning mechanisms absent on Turing GPUs. At the cluster level, Prophet \cite{chen2017prophet}, multi-tenant cloud measurements \cite{elvinger2025socc}, and Mosaic \cite{strati2026mosaic} coordinate scheduling and co-location; CacheQoS is complementary, modifying memory-hint behavior once two kernels already share a GPU. Finally, Deep Learning Recommendation Models (DLRMs) \cite{naumov2019dlrm} rely heavily on irregular gather-accumulate Embedding-Bag lookups sensitive to L2 residency, motivating our FP32 Embedding-Bag application kernel.
+
+\section{2\texorpdfstring{$\times$}{x}2 Factorial Design and Interaction Contrast}
+Each randomized round runs all four background policies alongside solo baselines, yielding paired round-level relative reduction against \texttt{DEFAULT} (Eq.~\ref{eq:relred}) for $r \in \{1, \dots, n\}$ and $P \in \{\texttt{LOAD\_CS}, \texttt{STORE\_CS}, \texttt{BOTH\_CS}\}$:
+\begin{equation}
+\mathrm{RelRed}_r(P) = 100 \times \frac{Y_r(\texttt{DEFAULT}) - Y_r(P)}{Y_r(\texttt{DEFAULT})}
+\label{eq:relred}
+\end{equation}
+where $Y_r(P)$ is \texttt{fg\_gpu\_span\_ms}. Load (Factor $A$) and store (Factor $B$) interaction is measured by the paired difference-in-differences contrast (Eq.~\ref{eq:dint}):
+\begin{equation}
+\Delta_{\mathrm{int}, r} = Y_r(\texttt{BOTH\_CS}) - Y_r(\texttt{LOAD\_CS}) - Y_r(\texttt{STORE\_CS}) + Y_r(\texttt{DEFAULT})
+\label{eq:dint}
+\end{equation}
+Because lower latency is better, $\Delta_{\mathrm{int}, r} = 0$ is additive, $< 0$ indicates \emph{super-additive synergy}, and $> 0$ indicates \emph{sub-additive redundancy}.
+
+\section{Serial Dependence and Block-Bootstrap Inference}
+Shared-cloud GPU trials can exhibit autocorrelation from thermal drift, boost clocks, or host jitter. Alongside Wilcoxon signed-rank tests \cite{wilcoxon1945} with Holm correction \cite{holm1979}, our reference manuscript evaluates lag-10 Ljung--Box and block-bootstrap intervals \cite{kunsch1989bootstrap,politis1994stationary}. This report publishes exact recomputed P50, P95, paired reductions, and $\Delta_{\mathrm{int}}$ from \texttt{colab/analyze\_and\_export.py} for full parity with Colab and the dashboard.
+
+\section{Telemetry Metrics and Bandwidth Scope}
+Blocks record 64-bit \texttt{\%globaltimer} (1~ns) timestamps and \texttt{\%smid} IDs on-device to avoid launch-queue noise:
+\begin{itemize}[itemsep=0pt,topsep=1pt]
+\item \textbf{\texttt{fg\_gpu\_span\_ms}:} $(\max_b t_b^{\mathrm{end}} - \min_b t_b^{\mathrm{start}}) / 10^6$ (primary metric).
+\item \textbf{\texttt{block\_overlap\_pct\_of\_fg}:} Fraction of active FG block-union time overlapping at least one BG block (not bus utilization).
+\item \textbf{\texttt{bg\_eff\_gbps}:} Normalizes \texttt{bg\_eff\_rw\_gbps} / \texttt{bg\_eff\_\allowbreak logical\_\allowbreak rw\_\allowbreak gbps} as read+write bytes over BG time (not DRAM BW).
+\end{itemize}
+
+% ============================================================
+% CHAPTER 3: REQUIREMENTS AND EXPERIMENTAL ENVIRONMENT
+% ============================================================
+\chapter{Requirements and Experimental Environment}
+
+\section{Functional Requirements}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item Compile four standalone \texttt{sm\_75} CUDA binaries preserving inline PTX modifiers, audited via \texttt{cuobjdump --dump-sass}.
+\item Validate all 9 modes per run against an exact CPU reference outside timed loops.
+\item Execute randomized paired rounds on two nonblocking streams with \texttt{\%globaltimer}/\texttt{\%smid} telemetry, rejecting invalid intervals.
+\item Export raw CSVs, \texttt{.meta.json} metadata (\texttt{source\_sha256}, \texttt{nvcc\_version}), and SHA-256 manifests.
+\item Deliver a zero-upload Colab notebook and offline React studio consuming identical JSON schemas.
+\end{enumerate}
+
+\section{Hardware and Software Environment}
+All 22 frozen confirmation runs and the fresh live verification run executed on a single Google Colab NVIDIA Tesla~T4 GPU. Table~\ref{tab:env} summarizes the environment recorded in the archive metadata and \texttt{environment.txt} logs.
+
+\begin{table}[H]
+\centering
+\caption{Hardware and software experimental environment}
+\label{tab:env}
+\begin{tabular}{p{0.32\textwidth}p{0.58\textwidth}}
+\toprule
+\textbf{Component} & \textbf{Specification / Configuration} \\
+\midrule
+GPU Accelerator & NVIDIA Tesla T4 (Turing, compute capability 7.5, \texttt{sm\_75}) \\
+SMs / Unified L2 / VRAM & 40 SMs / 4,096~KiB (4~MiB) L2 / 15,360~MiB GDDR6 \\
+L2 Persistence Support & None (\texttt{persistingL2CacheMaxSize = 0}) \\
+Driver / CUDA Toolkit & NVIDIA Driver 580.82.07 / CUDA 13.0 (\texttt{nvcc V13.0.88}) \\
+Compiler Flags & \texttt{nvcc -O2 -arch=sm\_75} \\
+Colab Live Run (2026-12-19) & \texttt{FAST\_DEMO} (6 jobs, 68.2~s, Drive-persisted) \\
+Local Analysis \& UI & Python 3.13, Node.js v24.14.0, React 18, Vite 6.4, Recharts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Initial GPU State Note:} Captured \texttt{nvidia-smi} logs show the GPU at $36^\circ\text{C}$, P8, 9~W, 0\% utilization prior to \texttt{03\_embedding\_bag} and $37^\circ\text{C}$, P8, 9~W, 0\% prior to \texttt{04\_embedding\_headstart}. Prior to \texttt{02\_write\_pressure}, \texttt{environment.txt} recorded $72^\circ\text{C}$, P0, 41~W, and 100\% GPU utilization with no listed user processes (consistent with a prior job winding down or shared-host activity), which we document explicitly as a validity consideration.
+
+\section{Input and Output Artifacts}
+The project separates archived confirmation evidence from fresh reproducibility outputs:
+\begin{itemize}[itemsep=2pt,topsep=3pt]
+\item \textbf{Frozen Archive (\texttt{OLD/CacheQoS\_Final\_T4.zip}):} 4,330,797~bytes; 102 manifest-verified files across four subdirectories (\texttt{01\_stage4\_synthetic}, \texttt{02\_write\_pressure}, \texttt{03\_embedding\_bag}, \texttt{04\_embedding\_headstart}), containing raw CSVs, \texttt{.meta.json}, \texttt{.cu}, \texttt{.ptx}, \texttt{.sass}, and \texttt{PROVENANCE.json}. One excluded 45-row smoke run (\texttt{stage4\_smoke.csv}) is flagged separately.
+\item \textbf{Separate Live-Demo Archive (\texttt{OLD/CacheQoS\_Verified\_Live\_Demo.zip}):} 3 runs totaling \textbf{900 valid rows} ($450 + 225 + 225$), strictly unpooled from confirmation totals.
+\item \textbf{Colab Workflow (\texttt{colab/}):} 4 verbatim extracted \texttt{.cu} files, standalone stdlib \texttt{analyze\_\allowbreak and\_\allowbreak export.py}, and self-contained 6-cell \texttt{CacheQoS\_\allowbreak Fresh\_\allowbreak Run.ipynb}.
+\item \textbf{Frontend Studio (\texttt{frontend/}):} Static JSON compiler (\texttt{build\_\allowbreak static\_\allowbreak data.py}), 4 compiled JSON datasets (\texttt{dashboard\_data.json}, \texttt{rounds\_replay.json}, \texttt{isa\_diff.json}, \texttt{audit\_manifest.json}), and React/Vite/Tailwind/Recharts UI.
+\end{itemize}
+
+\section{Constraints and Model Assumptions}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \textbf{Single-Device Scope:} Results apply to one virtualized Tesla~T4 (\texttt{sm\_75}); Ampere, Hopper, or Blackwell may differ.
+\item \textbf{No Hardware L2 Counters:} Cloud permissions precluded concurrent CUPTI / Nsight Compute L2 profiling.
+\item \textbf{Copy-Add Background Kernel:} Reads \texttt{d\_bg\_in} and writes separate \texttt{d\_bg\_out} (distinct lines), not in-place RMW.
+\item \textbf{Provenance:} Per \texttt{PROVENANCE.json}, \texttt{research\_wp\_\allowbreak confirm\_\allowbreak 03V3rB.zip} replaced unavailable archive \texttt{NGUzUk}.
+\end{enumerate}
+
+\section{Command-Line Interface and Parameter Validation}
+Shared CLI flags: \texttt{--rounds}, \texttt{--warmup}, \texttt{--seed}, \texttt{--fg-blocks}, \texttt{--bg-mb}, \texttt{--bg-passes}, \texttt{--bg-blocks}, \texttt{--threads}, \texttt{--csv}, \texttt{--meta}, \texttt{--src-hash}, and \texttt{--nvcc-ver}. Guards enforce \texttt{--write-percent} $\in \{0, 25, 100\}$, \texttt{--threads\%32==0}, \texttt{--emb-dim==128}, and \texttt{--fg-delay-us} $\in \{0, 1000\}$.
+
+% ============================================================
+% CHAPTER 4: SYSTEM DESIGN
+% ============================================================
+\chapter{System Design and Architecture}
+
+\section{End-to-End Experimental Pipeline}
+The study follows a six-stage pipeline designed to prevent silent compiler optimization, correctness bugs, thermal ordering bias, and post-hoc data drift (Fig.~\ref{fig:pipeline}).
+
+\begin{figure}[H]
+\centering
+\safeimage{0.96\textwidth}{fig1_pipeline.png}
+\caption{CacheQoS six-stage build, validation, execution, telemetry, archive, and interactive analysis pipeline.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Project Modules and Responsibilities}
+Table~\ref{tab:modules} lists all core CUDA, Python, notebook, and frontend modules across the workspace.
+
+\begin{table}[H]
+\centering
+\caption{System subsystems and responsibilities}
+\label{tab:modules}
+\begin{tabularx}{\textwidth}{>{\ttfamily\footnotesize\raggedright\arraybackslash}l >{\raggedright\arraybackslash\small}X}
+\toprule
+\multicolumn{1}{l}{\textbf{\small Module / File}} & \textbf{\small Responsibility} \\
+\midrule
+colab/src/stage4\_experiments.cu & Main synthetic benchmark, FG working-set sweep (512~KiB--8~MiB), and reuse-heavy BG probe (1~MiB $\times$ 512) \\
+\addlinespace[2pt]
+colab/src/research\_write\_pressure.cu & Parameterized warp-uniform bulk-write sweep (0\%, 25\%, 100\%; BG 64~MiB $\times$ 32 passes) \\
+\addlinespace[2pt]
+colab/src/research\_embedding\_bag.cu & FP32 DLRM-style Embedding-Bag sum kernel with exact integer-scaled CPU validation \\
+\addlinespace[2pt]
+colab/src/research\_embedding\_headstart.cu & Embedding-Bag with device delay kernel (0~$\mu$s and 1,000~$\mu$s) and \texttt{actual\_bg\_headstart\_us} telemetry \\
+\addlinespace[2pt]
+colab/analyze\_and\_export.py & Zero-dependency stdlib analyzer normalizing \texttt{bg\_eff\_gbps}, handling \texttt{NA} sentinels, computing P50/P95/$\Delta_{\mathrm{int}}$, and exporting JSON \\
+\addlinespace[2pt]
+colab/CacheQoS\_Fresh\_Run.ipynb & Self-contained 6-cell Colab notebook embedding all 4 verbatim \texttt{.cu} files with SHA-256 checks and \texttt{FAST\_DEMO}/\texttt{FULL\_CONFIRM} toggle \\
+\addlinespace[2pt]
+frontend/scripts/build\_static\_data.py & Read-only compiler turning \texttt{OLD/CacheQoS\_Final\_T4.zip} into 4 static JSON assets reusing \texttt{analyze\_and\_export.py} \\
+\addlinespace[2pt]
+frontend/src/components/*.tsx & CacheQoS Studio: 5 offline React/Recharts tabs plus dynamic ``Load Colab JSON'' uploader \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Workload Specifications and Memory Footprints}
+All 22 confirmation runs span four workload families (Table~\ref{tab:workloads}). Critically, auditing the metadata JSONs confirms that \texttt{research\_write\_pressure}, \texttt{research\_embedding\_bag}, and \texttt{research\_embedding\_headstart} all execute \textbf{32 background passes} (not 8 passes), whereas \texttt{stage4\_main} and the FG sweeps execute \textbf{8 background passes}.
+
+\begin{table}[H]
+\centering
+\caption{Confirmed experimental campaign parameters across all 22 frozen runs (51,300 rows)}
+\label{tab:workloads}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllcc}
+\toprule
+\textbf{Campaign} & \textbf{FG Footprint} & \textbf{BG Buffer $\times$ Passes} & \textbf{Write\%} & \textbf{Runs (Rounds)} & \textbf{Rows} \\
+\midrule
+Main Synthetic (\texttt{stage4\_main}) & 2~MiB $\times$ 64 passes & 64~MiB $\times$ 2 buf $\times$ 8 & 100\% & 3 seeds (1,000) & 27,000 \\
+FG Size Sweep (\texttt{fgsweep}) & 0.5, 2, 4, 8~MiB $\times$ 64 & 64~MiB $\times$ 2 buf $\times$ 8 & 100\% & 4 sizes (100) & 3,600 \\
+Reuse-Heavy BG (\texttt{bg\_reuse}) & 2~MiB $\times$ 64 passes & 1~MiB $\times$ 2 buf $\times$ 512 & 100\% & 1 seed (100) & 900 \\
+Write-Pressure (\texttt{wp0/25/100}) & 2~MiB $\times$ 64 passes & 64~MiB $\times$ 2 buf $\times$ 32 & 0, 25, 100\% & 6 runs (100) & 5,400 \\
+Embedding-Bag (\texttt{emb\_d*}) & 2~MiB tbl + 256~KiB idx + 512~KiB out & 64~MiB $\times$ 2 buf $\times$ 32 & 100\% & 4 runs (200) & 7,200 \\
+Head-Start (\texttt{hs\_d0/d1000}) & 2~MiB tbl + 256~KiB idx + 512~KiB out & 64~MiB $\times$ 2 buf $\times$ 32 & 100\% & 4 runs (200) & 7,200 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{2\texorpdfstring{$\times$}{x}2 Factorial Policy Matrix}
+Each paired round executes 9 modes in a freshly shuffled order: \texttt{FG\_SOLO}, four background-only baselines (\texttt{BG\_SOLO\_*}), and the four concurrent combinations illustrated in Fig.~\ref{fig:matrix}. Every run uses 16 FG blocks $\times$ 256 threads and 24 BG blocks $\times$ 256 threads across two \texttt{cudaStreamNonBlocking} streams, priming the foreground buffer before each trial via \texttt{fg\_prime\_kernel}.
+
+\begin{figure}[H]
+\centering
+\safeimage{0.92\textwidth}{fig2_factorial_matrix.png}
+\caption{2$\times$2 factorial assignment of background PTX cache modifiers and lowered Turing SASS (\texttt{sm\_75}) instructions.}
+\label{fig:matrix}
+\end{figure}
+
+\section{On-Device Telemetry and Interval-Union Overlap}
+Each thread block writes \texttt{\{start\_ns, end\_ns, smid\}} from \texttt{\%globaltimer} and \texttt{\%smid} at entry and exit brackets guarded by \texttt{\_\_syncthreads()}. On the host, \texttt{build\_union()} sorts and merges block intervals into disjoint active spans, computing \texttt{fg\_gpu\_span\_ms} ($\max e - \min s$), \texttt{fg\_union\_ms}, and exact interval intersection \texttt{block\_overlap\_pct\_of\_fg} between FG and BG unions. Trials with \texttt{start == 0} or \texttt{end <= start} are flagged invalid. In \texttt{research\_embedding\_headstart.cu}, \texttt{actual\_bg\_headstart\_us} logs $(\min s_{\mathrm{FG}} - \min s_{\mathrm{BG}}) / 10^3$ (writing \texttt{NA} on solo rows).
+
+% ============================================================
+% CHAPTER 5: IMPLEMENTATION
+% ============================================================
+\chapter{Implementation}
+
+\section{Inline PTX Cache-Hint Primitives}
+All four CUDA binaries isolate cache operators via compile-time \texttt{if constexpr} templates so that the four policy instantiations share identical loop bounds, register arithmetic, and indexing (Listing~\ref{lst:ptx}).
+
+\begin{lstlisting}[language=C++,caption={Foreground \texttt{.cg} load and background 2$\times$2 inline PTX cache-hint templates (\texttt{stage4\_experiments.cu})},label={lst:ptx}]
+// Foreground load: L1 bypass, L2 cached.
+__device__ __forceinline__ uint32_t fg_load_cg_u32(const uint32_t* ptr) {
+  uint32_t val;
+  asm volatile("ld.global.cg.u32 %0, [%1];" : "=r"(val) : "l"(ptr) : "memory");
+  return val;
+}
+
+// Explicit background load/store policies (4 compile-time combinations).
+template <bool LoadCs>
+__device__ __forceinline__ uint32_t bg_load_u32(const uint32_t* ptr) {
+  uint32_t val;
+  if constexpr (LoadCs) {
+    asm volatile("ld.global.cs.u32 %0, [%1];" : "=r"(val) : "l"(ptr) : "memory");
+  } else {
+    asm volatile("ld.global.ca.u32 %0, [%1];" : "=r"(val) : "l"(ptr) : "memory");
+  }
+  return val;
+}
+
+template <bool StoreCs>
+__device__ __forceinline__ void bg_store_u32(uint32_t* ptr, uint32_t val) {
+  if constexpr (StoreCs) {
+    asm volatile("st.global.cs.u32 [%0], %1;" :: "l"(ptr), "r"(val) : "memory");
+  } else {
+    asm volatile("st.global.wb.u32 [%0], %1;" :: "l"(ptr), "r"(val) : "memory");
+  }
+}
+\end{lstlisting}
+
+\section{Copy-Add Background Kernel and Warp-Uniform Write Pressure}
+In \texttt{bg\_stream\_kernel}, each thread loads \texttt{in[i]} from \texttt{d\_bg\_in} and stores \texttt{v + delta} to \texttt{out[i]} in a separate allocation \texttt{d\_bg\_out}. In \texttt{research\_write\_pressure.cu}, compile-time \texttt{WritePercent} selects 0\%, 25\%, or 100\% bulk stores; at 25\%, the condition \texttt{((i >> 5) \& 3ULL) == 0ULL} is uniform across all 32 lanes of every warp (128-byte aligned cache lines), preventing branch divergence while accumulating a small checksum store outside bulk traffic accounting.
+
+\begin{lstlisting}[language=C++,caption={Parameterized warp-uniform bulk-write loop (\texttt{research\_write\_pressure.cu})}]
+for (int p = 0; p < passes; ++p) {
+  uint32_t delta = static_cast<uint32_t>(p + 1);
+  for (size_t i = tid; i < n_elems; i += stride) {
+    uint32_t v = bg_load_u32<LoadCs>(in + i);
+    uint32_t out_val = v + delta;
+    acc += out_val;
+    if constexpr (WritePercent == 100) {
+      bg_store_u32<StoreCs>(out + i, out_val);
+    } else if constexpr (WritePercent == 25) {
+      if (((i >> 5) & 3ULL) == 0ULL) {
+        bg_store_u32<StoreCs>(out + i, out_val);
+      }
+    }
+  }
+}
+checksum_out[tid] = acc; // 24 KiB checksum excluded from bulk traffic
+\end{lstlisting}
+
+\section{FP32 Embedding-Bag Kernel and Head-Start Control}
+Modeled on DLRM lookup tables \cite{naumov2019dlrm}, \texttt{fg\_embedding\_bag\_kernel} assigns one warp per bag (128 FP32 dimensions = 4 dims/lane) across 1,024 bags of 64 random row indices over a $4{,}096 \times 128$ table (2~MiB table, 256~KiB indices, 512~KiB output; 32~MiB logical table reads per batch). Table values are generated as \texttt{int32} in $[-16, 16]$ divided by $256.0\text{f}$ so 64-entry sums are exact in IEEE-754 single precision, enabling exact bitwise CPU reference validation. The head-start variant launches a 1-thread \texttt{fg\_delay\_kernel} spinning on \texttt{\%globaltimer} for 0~$\mu$s or 1,000~$\mu$s on the FG stream ahead of \texttt{fg\_start} event recording.
+
+\section{PTX-to-SASS Lowering Verification}
+Inspecting \texttt{stage4\_experiments.ptx} and \texttt{stage4\_experiments.sass} confirms that all inline modifiers survive \texttt{nvcc -O2 -arch=sm\_75} optimization and lower directly to the expected Turing instructions (Listing~\ref{lst:sass}). The same lowering was verified across all four compiled binaries.
+
+\begin{lstlisting}[caption={Verified \texttt{BOTH\_CS} excerpt from \texttt{stage4\_experiments.ptx} and \texttt{stage4\_experiments.sass} (\texttt{sm\_75})},label={lst:sass}]
+// stage4_experiments.ptx (lines 570, 575 -- _Z16bg_stream_kernelILb1ELb1EEv)
+ld.global.cs.u32 %r11, [%rd18];
+st.global.cs.u32 [%rd19], %r12;
+
+// stage4_experiments.sass (lines 93, 107 -- Turing evict-first .EF)
+/*0220*/  LDG.E.EF.SYS R9, [R6.64+UR8] ;
+/*0290*/  STG.E.EF.SYS [R6.64+UR8], R9 ;
+
+// DEFAULT (.ca/.wb):  LDG.E.STRONG.CTA / STG.E.STRONG.CTA
+// FG (.cg):           ld.global.cg.u32 -> LDG.E.STRONG.GPU
+\end{lstlisting}
+
+\section{Zero-Upload Colab Workflow and Offline CacheQoS Studio}
+To make reproduction effortless for teammates without local GPUs, we created two clean layers:
+\begin{itemize}[itemsep=2pt,topsep=3pt]
+\item \textbf{\texttt{colab/CacheQoS\_Fresh\_Run.ipynb} (6 cells):} Embeds all four verbatim \texttt{.cu} files and \texttt{analyze\_and\_export.py} with zero manual zip uploads, optionally mounts Google Drive (\texttt{SAVE\_TO\_DRIVE = True}), compiles for \texttt{sm\_75} with automated SASS assertions for \texttt{LDG.E.EF.SYS} and \texttt{STG.E.EF.SYS}, offers a single \texttt{RUN\_MODE} toggle (\texttt{FAST\_DEMO} $\approx 68$~s vs.\ \texttt{FULL\_CONFIRM} = 22 runs), exports \texttt{dashboard\_data.json}, and draws inline sanity plots.
+\item \textbf{\texttt{colab/\allowbreak analyze\_\allowbreak and\_\allowbreak export.py}:} Pure Python stdlib script normalizing \texttt{bg\_eff\_\allowbreak rw\_\allowbreak gbps} and \texttt{bg\_eff\_\allowbreak logical\_\allowbreak rw\_\allowbreak gbps} $\to$ \texttt{bg\_eff\_gbps}, safely parsing \texttt{NA} sentinels on solo head-start rows (fixed after live testing), and computing P50/P95/P99, paired \% reduction, $\Delta_{\mathrm{int}}$, and carryover diagnostics.
+\item \textbf{\texttt{frontend/} (CacheQoS Studio):} Offline React~18 + Vite + Tailwind CSS + Recharts app reading four static JSONs generated by \texttt{build\_static\_data.py}, offering five tabs: \emph{GPU Live Replay} (40-SM grid + 150 real rounds), \emph{2$\times$2 Factorial \& Boundary Lab}, \emph{PTX$\to$SASS ISA Proof}, \emph{Cache Policy Advisor}, and \emph{SHA-256 Reproducibility Auditor}, plus a live \emph{Load Colab JSON} uploader.
+\end{itemize}
+
+% ============================================================
+% CHAPTER 6: VALIDATION AND TEST EVIDENCE
+% ============================================================
+\chapter{Validation and Test Evidence}
+
+\section{Per-Configuration Correctness and Integrity Audit}
+Every one of the 22 confirmation runs validates all 9 modes (198 configuration checks total) against exact CPU references outside timed loops before warmup begins. Table~\ref{tab:audit} summarizes all integrity checks across the frozen archive, separate live demo, and fresh Colab verification run.
+
+\begin{table}[H]
+\centering
+\caption{Summary of correctness, interval-integrity, and SHA-256 verification audits}
+\label{tab:audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}c}
+\toprule
+\textbf{Verification Check} & \textbf{Observed Output} & \textbf{Status} \\
+\midrule
+CPU reference checks (22 runs $\times$ 9 modes) & 198 / 198 exact matches (0 mismatches) & PASS \\
+\texttt{\%globaltimer} interval integrity (51,300 rows) & 51,300 valid, 0 rejected intervals & PASS \\
+SASS evict-first audit (all 4 \texttt{sm\_75} binaries) & \texttt{LDG.E.EF.SYS} \& \texttt{STG.E.EF.SYS} present & PASS \\
+SM placement (main, WP, Emb-Bag, HS) & 16 FG SMs, 24 BG SMs, 0 shared SMs & PASS \\
+Frozen archive manifest (\texttt{MANIFEST.json}) & 102 / 102 SHA-256 OK (0 missing, 0 mismatch) & PASS \\
+Source-to-metadata hash check & All 22 \texttt{.meta.json} match \texttt{src/*.cu} & PASS \\
+Colab notebook embedded SHA-256 check & All 4 \texttt{.cu} match zip byte-for-byte & PASS \\
+Fresh live Colab T4 run (\texttt{20261219\_061319}) & 54 / 54 CPU checks, 1,575 valid, 0 rejected & PASS \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Separate Live-Demo and Fresh Colab Replications}
+Kept strictly unpooled from the 22 confirmation runs, Table~\ref{tab:live} reports paired median per-round reductions for both the archived live-demo run (\texttt{OLD/CacheQoS\_Verified\_Live\_Demo.zip}, \textbf{900 valid rows}, not 750) and our newly executed Google Colab T4 \texttt{FAST\_DEMO} run (\texttt{20261219\_061319}, 68.2~s total).
+
+\begin{table}[H]
+\centering
+\caption{Independent live-demo and fresh Colab T4 replications (paired median \% vs.\ \texttt{DEFAULT})}
+\label{tab:live}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Run (Source)} & \textbf{$n$} & \textbf{\texttt{DEFAULT} P50} & \textbf{\texttt{BOTH\_CS} P50} & \textbf{Paired Red\%} & \textbf{$\Delta_{\mathrm{int}}$ ($\mu$s)} \\
+\midrule
+\texttt{live\_synthetic\_50r} (Live Zip) & 50 & 4.131~ms & 2.663~ms & +35.64\% & $-968.3$ \\
+\texttt{live\_emb\_headstart\_d0} (Live Zip) & 25 & 0.094~ms & 0.086~ms & +7.80\% & $-2.3$ \\
+\texttt{live\_emb\_headstart\_d1000} (Live Zip) & 25 & 0.103~ms & 0.094~ms & +8.47\% & $-8.9$ \\
+\midrule
+\texttt{stage4\_main\_demo\_s42} (Colab) & 50 & 4.133~ms & 2.655~ms & +35.68\% & $-650.4$ \\
+\texttt{wp0\_demo\_s42} (Colab, 0\% control) & 25 & 2.363~ms & 1.649~ms & +30.20\% & $-11.9$ \\
+\texttt{wp25\_demo\_s42} (Colab, 25\% writes) & 25 & 3.626~ms & 1.657~ms & +54.23\% & $-274.8$ \\
+\texttt{wp100\_demo\_s42} (Colab, 100\% writes) & 25 & 4.134~ms & 2.656~ms & +35.65\% & $-897.2$ \\
+\texttt{hs\_d0\_demo\_s42} (Colab, 12.0~$\mu$s HS) & 25 & 0.094~ms & 0.086~ms & +7.59\% & $-1.6$ \\
+\texttt{hs\_d1000\_demo\_s42} (Colab, 1010~$\mu$s HS) & 25 & 0.103~ms & 0.094~ms & +8.63\% & $-8.3$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================
+% CHAPTER 7: RESULTS AND DISCUSSION
+% ============================================================
+\chapter{Results and Discussion}
+
+\section{Main Synthetic Confirmation (3 Seeds \texorpdfstring{$\times$}{x} 1,000 Rounds)}
+Across all three 1,000-round confirmation seeds (Table~\ref{tab:main}, Fig.~\ref{fig:main}), running the 64~MiB background copy-add stream under \texttt{DEFAULT} slows the 2~MiB foreground kernel from $1.678$--$1.730$~ms to $4.129$--$4.186$~ms ($2.42\times$--$2.46\times$). \texttt{STORE\_CS} alone has virtually no effect ($-0.03\%$ to $+0.01\%$). \texttt{LOAD\_CS} alone lowers median span by $+16.34\%$ to $+19.37\%$, yet its P95 tail remains stuck right beside \texttt{DEFAULT} ($4.149$--$4.211$~ms vs.\ $4.153$--$4.225$~ms). Enabling both hints together (\texttt{BOTH\_CS}) cuts \emph{both} P50 and P95 by $+35.02\%$ to $+35.65\%$ ($2.658$--$2.720$~ms P50; $2.697$--$2.772$~ms P95), yielding a strong super-additive interaction $\Delta_{\mathrm{int}} = -713.2$ to $-794.5~\mu\text{s}$ ($-17.17\%$ to $-19.07\%$ of \texttt{DEFAULT}).
+
+Concurrent effective logical BG throughput increases from 95.18--96.51~GB/s (\texttt{DEFAULT}) to 103.18--104.53~GB/s (\texttt{BOTH\_CS}). Notably, \texttt{BG\_SOLO\_LOAD\_CS} and \texttt{BG\_SOLO\_BOTH\_CS} already achieve 103.08--104.48~GB/s without FG present (vs.\ 95.92--97.37~GB/s solo \texttt{DEFAULT}), showing that the BG throughput gain stems primarily from \texttt{LDG.E.EF.SYS} solo streaming efficiency rather than reduced FG contention.
+
+\begin{table}[H]
+\centering
+\caption{Main synthetic confirmation ($n=1{,}000$ paired rounds/seed; FG 2~MiB $\times$ 64, BG 64~MiB $\times$ 8, 100\% writes)}
+\label{tab:main}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcccccc}
+\toprule
+\textbf{Seed} & \textbf{Policy} & \textbf{P50 (ms)} & \textbf{P95 (ms)} & \textbf{Paired Red\%} & \textbf{BG Conc (GB/s)} & \textbf{BG Solo (GB/s)} & \textbf{$\Delta_{\mathrm{int}}$ ($\mu$s)} \\
+\midrule
+42 & \texttt{FG\_SOLO}  & 1.678 & 1.680 & --- & --- & --- & --- \\
+42 & \texttt{DEFAULT}   & 4.129 & 4.153 & +0.00\% & 96.51 & 97.37 & --- \\
+42 & \texttt{LOAD\_CS}  & 3.318 & 4.149 & +19.37\% & 104.15 & 104.61 & --- \\
+42 & \texttt{STORE\_CS} & 4.129 & 4.153 & $-0.03\%$ & 96.54 & 97.38 & --- \\
+42 & \texttt{BOTH\_CS}  & \textbf{2.658} & \textbf{2.697} & \textbf{+35.65\%} & \textbf{104.53} & 104.48 & $-713.2$ ($-17.29\%$) \\
+\midrule
+123 & \texttt{FG\_SOLO}  & 1.716 & 1.751 & --- & --- & --- & --- \\
+123 & \texttt{DEFAULT}   & 4.176 & 4.225 & +0.00\% & 95.46 & 96.21 & --- \\
+123 & \texttt{LOAD\_CS}  & 3.503 & 4.211 & +16.34\% & 103.01 & 103.43 & --- \\
+123 & \texttt{STORE\_CS} & 4.177 & 4.225 & +0.01\% & 95.45 & 96.19 & --- \\
+123 & \texttt{BOTH\_CS}  & \textbf{2.709} & \textbf{2.772} & \textbf{+35.12\%} & \textbf{103.46} & 103.34 & $-794.5$ ($-19.07\%$) \\
+\midrule
+2026 & \texttt{FG\_SOLO}  & 1.730 & 1.750 & --- & --- & --- & --- \\
+2026 & \texttt{DEFAULT}   & 4.186 & 4.219 & +0.00\% & 95.18 & 95.92 & --- \\
+2026 & \texttt{LOAD\_CS}  & 3.422 & 4.208 & +18.32\% & 102.76 & 103.13 & --- \\
+2026 & \texttt{STORE\_CS} & 4.187 & 4.221 & +0.01\% & 95.17 & 95.92 & --- \\
+2026 & \texttt{BOTH\_CS}  & \textbf{2.720} & \textbf{2.772} & \textbf{+35.02\%} & \textbf{103.18} & 103.08 & $-715.7$ ($-17.17\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\safeimage{0.96\textwidth}{fig3_main_synthetic.png}
+\caption{Main synthetic confirmation across three seeds ($n=1{,}000$/seed): median P50, tail P95, and BG logical throughput.}
+\label{fig:main}
+\end{figure}
+
+\section{Write-Pressure Sensitivity and Negative Control}
+Using \texttt{research\_write\_pressure.cu} (BG 64~MiB $\times$ 32 passes, $n=100$/seed, Table~\ref{tab:wp}, Fig.~\ref{fig:wp}), the 0\% bulk-write negative control removes background stores entirely: \texttt{LOAD\_CS} ($+31.34\%$ / $+32.03\%$) and \texttt{BOTH\_CS} ($+31.49\%$ / $+31.92\%$) match closely, leaving $\Delta_{\mathrm{int}} = +7.3$ to $+10.2~\mu\text{s}$ (near-additive null). At 25\% writes, \texttt{BOTH\_CS} cuts FG span by $+53.64\%$ / $+53.71\%$, restoring FG latency ($1.685$~ms) essentially to \texttt{FG\_SOLO} ($1.697$--$1.699$~ms). At 100\% writes, \texttt{BOTH\_CS} holds steady at $+34.94\%$ / $+35.00\%$, whereas \texttt{LOAD\_CS} swings sharply between seeds ($+3.96\%$ vs.\ $+12.12\%$).
+
+\begin{table}[H]
+\centering
+\caption{Write-pressure sweep results (BG 64~MiB $\times$ 32 passes, $n=100$ paired rounds/seed)}
+\label{tab:wp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcccccc}
+\toprule
+\textbf{Write\% / Seed} & \textbf{\texttt{SOLO} (ms)} & \textbf{\texttt{DEF} (ms)} & \textbf{\texttt{LOAD} Red\%} & \textbf{\texttt{STORE} Red\%} & \textbf{\texttt{BOTH} Red\%} & \textbf{BG GB/s (D$\to$B)} & \textbf{$\Delta_{\mathrm{int}}$ ($\mu$s)} \\
+\midrule
+0\% / s42   & 1.714 & 2.480 & +32.03\% & +0.22\% & +31.92\% & 62.05 $\to$ 70.01 & $+10.2$ (+0.41\%) \\
+0\% / s123  & 1.698 & 2.450 & +31.34\% & +0.16\% & +31.49\% & 62.31 $\to$ 70.22 & $+7.3$ (+0.30\%) \\
+25\% / s42  & 1.697 & 3.645 & +45.72\% & $-0.08\%$ & \textbf{+53.71\%} & 67.42 $\to$ 73.08 & $-292.8$ ($-8.02\%$) \\
+25\% / s123 & 1.699 & 3.636 & +45.65\% & +0.06\% & \textbf{+53.64\%} & 67.43 $\to$ 73.11 & $-292.6$ ($-8.02\%$) \\
+100\% / s42  & 1.730 & 4.198 & +3.96\% & +0.06\% & \textbf{+34.94\%} & 94.88 $\to$ 102.66 & $-1294.8$ ($-30.79\%$) \\
+100\% / s123 & 1.729 & 4.203 & +12.12\% & +0.15\% & \textbf{+35.00\%} & 94.88 $\to$ 102.55 & $-923.0$ ($-21.95\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\safeimage{0.94\textwidth}{fig4_write_pressure.png}
+\caption{Write-pressure sweep across 0\%, 25\%, and 100\% bulk writes (seeds 42 and 123 plotted separately).}
+\label{fig:wp}
+\end{figure}
+
+\section{FP32 Embedding-Bag and Head-Start Controls}
+Table~\ref{tab:emb} and Fig.~\ref{fig:emb} summarize all eight 200-round Embedding-Bag runs (BG 64~MiB $\times$ 32 passes). Despite shorter batch duration ($\approx 71$--$94~\mu\text{s}$) and irregular gather access, \texttt{BOTH\_CS} consistently reduces batch latency by $+5.37\%$ to $+6.40\%$ ($\Delta_{\mathrm{int}} = -2.4$ to $-3.0~\mu\text{s}$). In the head-start control, allowing BG a 1,000~$\mu$s head-start (measured $\approx 1{,}010~\mu\text{s}$) collapses both single-factor hints to $\approx 0\%$ ($+0.10\%$ to $+0.29\%$ for \texttt{LOAD\_CS}, $0.00\%$ to $+0.10\%$ for \texttt{STORE\_CS}), while \texttt{BOTH\_CS} retains $+8.90\%$ to $+9.08\%$ reduction (pure synergy).
+
+\begin{table}[H]
+\centering
+\caption{FP32 Embedding-Bag and head-start confirmation runs ($n=200$/run, BG 64~MiB $\times$ 32; HS = median \texttt{actual\_bg\_headstart\_us} across concurrent modes)}
+\label{tab:emb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Run ID} & \textbf{HS ($\mu$s)} & \textbf{\texttt{SOLO} (ms)} & \textbf{\texttt{DEF} (ms)} & \textbf{\texttt{LOAD} Red\%} & \textbf{\texttt{STORE} Red\%} & \textbf{\texttt{BOTH} Red\%} & \textbf{$\Delta_{\mathrm{int}}$ ($\mu$s)} \\
+\midrule
+\texttt{emb\_d1337\_s42}  & ---    & 0.072 & 0.092 & +3.23\% & $-0.34\%$ & +6.40\% & $-2.6$ ($-2.87\%$) \\
+\texttt{emb\_d1337\_s123} & ---    & 0.074 & 0.093 & +3.05\% & +0.00\% & +5.51\% & $-2.4$ ($-2.51\%$) \\
+\texttt{emb\_d2027\_s42}  & ---    & 0.073 & 0.093 & +2.76\% & $-0.32\%$ & +6.30\% & $-3.0$ ($-3.17\%$) \\
+\texttt{emb\_d2027\_s123} & ---    & 0.072 & 0.092 & +2.56\% & $-0.06\%$ & +5.37\% & $-2.6$ ($-2.85\%$) \\
+\midrule
+\texttt{hs\_d0\_s42}      & 10.6   & 0.071 & 0.094 & +3.93\% & $-0.21\%$ & +8.00\% & $-3.4$ ($-3.71\%$) \\
+\texttt{hs\_d0\_s123}     & 10.3   & 0.073 & 0.094 & +4.16\% & +0.00\% & +7.56\% & $-2.9$ ($-2.93\%$) \\
+\texttt{hs\_d1000\_s42}   & 1009.8 & 0.072 & 0.104 & +0.29\% & +0.00\% & \textbf{+9.08\%} & $-9.1$ ($-8.75\%$) \\
+\texttt{hs\_d1000\_s123}  & 1010.0 & 0.074 & 0.104 & +0.10\% & +0.10\% & \textbf{+8.90\%} & $-8.8$ ($-8.44\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\safeimage{0.94\textwidth}{fig5_embedding_headstart.png}
+\caption{FP32 Embedding-Bag paired median reductions (left) and 0~$\mu$s vs.\ 1,000~$\mu$s head-start control (right).}
+\label{fig:emb}
+\end{figure}
+
+\section{Exploratory Boundary Limits and Reuse-Heavy Trade-Off}
+Two single-seed exploratory probes ($n=100$, seed 42, Table~\ref{tab:bounds}, Fig.~\ref{fig:bounds}) map clear failure boundaries:
+\begin{itemize}
+\item \textbf{FG Working-Set Sweep:} At 512~KiB, contention is negligible (\texttt{FG\_SOLO} 0.427~ms slightly slower than concurrent 0.422~ms, likely boost-clock ramp-up). At 2~MiB (half of L2), \texttt{BOTH\_CS} peaks at $+35.06\%$. At 4~MiB (full T4 L2), FG self-evicts and \texttt{.cs} slightly \emph{hurts} ($-1.20\%$ / $-1.29\%$). At 8~MiB (2$\times$ L2), gains vanish and block-lifetime overlap falls to $68.8\%$--$73.6\%$ (100\% partial-overlap trials).
+\item \textbf{Reuse-Heavy BG (1~MiB $\times$ 512 passes):} Combined footprint ($1 + 1 + 2 = 4$~MiB) sits right at L2 capacity. All three streaming policies improve FG slightly ($+8.59\%$ to $+8.86\%$, sub-additive $\Delta_{\mathrm{int}} = +161.0~\mu\text{s}$), but \texttt{LOAD\_CS} slashes effective logical BG throughput from $300.46$ to $240.65$~GB/s ($-19.9\%$), whereas \texttt{STORE\_CS} reaches $374.73$ and \texttt{BOTH\_CS} reaches $464.83$~GB/s ($435.37$ solo).
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Exploratory single-seed boundary probes (seed 42, $n=100$, 100\% writes)}
+\label{tab:bounds}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Run ID} & \textbf{\texttt{SOLO} (ms)} & \textbf{\texttt{DEF} (ms)} & \textbf{\texttt{LOAD} Red\%} & \textbf{\texttt{BOTH} Red\%} & \textbf{BG D$\to$L$\to$B (GB/s)} & \textbf{Overlap} & \textbf{$\Delta_{\mathrm{int}}$ ($\mu$s)} \\
+\midrule
+\texttt{fgsweep\_512k} & 0.427 & 0.423 & +0.05\% & +0.07\% & 96.45 $\to$ 103.82 $\to$ 104.03 & 100.0\% & $+0.3$ \\
+\texttt{fgsweep\_2048k} & 1.716 & 4.182 & +16.23\% & +35.06\% & 95.28 $\to$ 102.86 $\to$ 103.19 & 100.0\% & $-826.9$ \\
+\texttt{fgsweep\_4096k} & 3.528 & 8.500 & $-1.20\%$ & $-1.29\%$ & 93.84 $\to$ 100.33 $\to$ 100.39 & 100.0\% & $+16.2$ \\
+\texttt{fgsweep\_8192k} & 12.826 & 15.595 & +0.60\% & +0.34\% & 93.34 $\to$ 99.69 $\to$ 99.74 & 69.2\% & $+56.0$ \\
+\midrule
+\texttt{bg\_reuse\_1mb} & 1.670 & 1.812 & +8.86\% & +8.59\% & 300.46 $\to$ \textbf{240.65} $\to$ 464.83 & 100.0\% & $+161.0$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\safeimage{0.94\textwidth}{fig6_boundaries.png}
+\caption{Exploratory boundary probes: FG working-set sweep against the 4~MiB L2 limit (left) and reuse-heavy BG throughput trade-off (right).}
+\label{fig:bounds}
+\end{figure}
+
+\section{2\texorpdfstring{$\times$}{x}2 Interaction Overview Across All 22 Runs}
+Figure~\ref{fig:dint} consolidates $\Delta_{\mathrm{int}}$ (\% of \texttt{DEFAULT}) across every confirmation run. All write-active streaming runs (main synthetic, WP~25\%/100\%, Embedding-Bag, and head-start) show consistent negative (super-additive) synergy, the 0\%-write negative control sits squarely at zero, and the reuse-heavy L2-resident background flips positive (sub-additive).
+
+\begin{figure}[H]
+\centering
+\safeimage{0.84\textwidth}{fig7_delta_int.png}
+\caption{Paired 2$\times$2 factorial interaction contrast $\Delta_{\mathrm{int}}$ (\% of \texttt{DEFAULT}) across all 22 confirmation runs.}
+\label{fig:dint}
+\end{figure}
+
+\section{Forensic Audit: Cross-Trial L2 Carryover Artifact}
+Inspecting the raw distribution of \texttt{FG\_PLUS\_BG\_LOAD\_CS} in \texttt{stage4\_main\_seed42} reveals a sharp \textbf{bimodal split} around $3.2$--$3.4$~ms and $4.0$--$4.2$~ms (Fig.~\ref{fig:carryover}). Because \texttt{prime\_fg()} only reads the 2~MiB FG buffer without flushing the remaining $\sim 2$~MiB of the 4~MiB L2 cache between randomized modes, \texttt{LOAD\_CS} latency depends strongly on which configuration executed immediately before it (Table~\ref{tab:carryover}).
+
+\begin{table}[H]
+\centering
+\caption{Forensic carryover breakdown for \texttt{FG\_PLUS\_BG\_LOAD\_CS} conditioned on all 9 preceding modes (\texttt{stage4\_main\_seed42})}
+\label{tab:carryover}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Immediately Preceding Mode} & \textbf{Count ($n$)} & \textbf{\texttt{LOAD\_CS} P50 (ms)} & \textbf{Frac.\ $\ge 3.8$~ms} \\
+\midrule
+\texttt{FG\_PLUS\_BG\_LOAD\_CS}  & 13  & 4.139 & \textbf{100.0\%} \\
+\texttt{BG\_SOLO\_LOAD\_CS}      & 143 & 4.131 & \textbf{100.0\%} \\
+\texttt{BG\_SOLO\_DEFAULT}       & 126 & 3.951 & 56.3\% \\
+\texttt{FG\_SOLO}                & 118 & 3.303 & 33.1\% \\
+\texttt{FG\_PLUS\_BG\_STORE\_CS} & 109 & 3.301 & 27.5\% \\
+\texttt{FG\_PLUS\_BG\_DEFAULT}   & 119 & 3.298 & 37.0\% \\
+\texttt{BG\_SOLO\_STORE\_CS}     & 117 & 3.289 & 23.9\% \\
+\texttt{BG\_SOLO\_BOTH\_CS}      & 123 & 3.278 & 16.3\% \\
+\texttt{FG\_PLUS\_BG\_BOTH\_CS}  & 132 & 3.241 & \textbf{4.5\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\safeimage{0.94\textwidth}{fig8_carryover.png}
+\caption{Bimodal \texttt{LOAD\_CS} latency distribution (left) and median latency conditioned on previous trial configuration (right), explaining cross-trial L2 carryover.}
+\label{fig:carryover}
+\end{figure}
+
+Identical carryover occurs across \texttt{stage4\_main\_seed123} ($98.5\%$--$100\% \ge 3.8$~ms after \texttt{LOAD\_CS}), \texttt{stage4\_main\_seed2026} ($100\%$), \texttt{wp100\_seed42/123} ($100\%$), and \texttt{hs\_d0\_s42}, while disappearing completely at \texttt{wp0}, \texttt{wp25}, and \texttt{hs\_d1000} (where the 1~ms head-start overwrites prior L2 state). Even \texttt{BOTH\_CS} shifts modestly ($2.550$--$2.565$~ms after \texttt{BOTH\_CS} vs.\ $2.675$--$2.677$~ms after \texttt{LOAD\_CS}). This explains both \texttt{LOAD\_CS}'s stubborn P95 tail and \texttt{wp100} seed variance---and suggests that in true steady state without carryover, \texttt{LOAD\_CS} approaches \texttt{DEFAULT} while \texttt{BOTH\_CS}'s synergy is even stronger ($\approx 38\%$ on seed 42).
+
+\section{Live Colab Run and Offline CacheQoS Studio}
+Figure~\ref{fig:colab} displays the actual inline sanity plot produced by Cell~6 of our fresh, zero-upload \texttt{colab/CacheQoS\_Fresh\_Run.ipynb} (\texttt{FAST\_DEMO}, 68.2~s on Tesla~T4), reproducing the exact \texttt{LOAD\_CS} P95 tail spike and 0\%/25\%/100\% write-pressure separation. The exported \texttt{dashboard\_data.json} plugs directly into \emph{CacheQoS Studio} (\texttt{frontend/}) via its ``Load Colab JSON'' uploader, allowing interactive inspection of all five tabs on any GPU-less laptop.
+
+\begin{figure}[H]
+\centering
+\safeimage{0.92\textwidth}{fig9_colab_live.png}
+\caption[Verified live Google Colab T4 sanity plots (\texttt{FAST\_DEMO} run \texttt{20261219\_061319})]{Verified live Google Colab T4 sanity plots generated directly by \texttt{colab/CacheQoS\_Fresh\_Run.ipynb} (run \texttt{20261219\_061319}, 68.2~s, 1,575 valid rows).}
+\label{fig:colab}
+\end{figure}
+
+\section{Limitations}
+\begin{enumerate}
+\item \textbf{Single-Device Scope:} All data comes from one Tesla~T4 (\texttt{sm\_75}); newer GPUs with larger L2 caches and \texttt{cudaAccessPolicyWindow} may behave differently.
+\item \textbf{Lack of Hardware L2 Counters:} Cloud permissions precluded CUPTI / Nsight Compute L2 eviction and write-back counters during concurrent execution.
+\item \textbf{Unflushed Inter-Trial L2 State:} Missing full L2 flushing between randomized modes caused the documented \texttt{LOAD\_CS} carryover artifact.
+\item \textbf{Copy-Add vs.\ In-Place RMW:} Because \texttt{d\_bg\_in} and \texttt{d\_bg\_out} are separate allocations, the exact microarchitectural explanation requires further testing against in-place RMW kernels.
+\item \textbf{Exploratory Probes \& Pre-Run State:} The FG sweep and reuse-heavy BG runs are single-seed ($n=100$), and \texttt{02\_write\_pressure/environment.txt} recorded $72^\circ\text{C}$ / 100\% util prior to launch.
+\end{enumerate}
+
+% ============================================================
+% CHAPTER 8: CONCLUSION AND FUTURE WORK
+% ============================================================
+\chapter{Conclusion and Future Work}
+This project presented \textbf{CacheQoS}, an ISA-verified $2 \times 2$ factorial empirical study of PTX load and store streaming cache hints (\texttt{.cs}) for mitigating concurrent GPU L2 interference on an NVIDIA Tesla~T4 (\texttt{sm\_75}). Across 22 frozen confirmation runs (51,300 valid rows, 0 rejected intervals, 102/102 SHA-256 verified files) plus verified live Colab T4 execution, \texttt{cuobjdump} confirmed that \texttt{ld.global.cs.u32} and \texttt{st.global.cs.u32} lower directly to Turing evict-first instructions (\texttt{LDG.E.EF.SYS} and \texttt{STG.E.EF.SYS}).
+
+The core experimental finding is a strong super-additive interaction under write-active contention: applying \texttt{st.global.cs} alone is neutral, applying \texttt{ld.global.cs} alone leaves P95 tail latency stuck near baseline and suffers cross-trial carryover sensitivity, whereas applying \textbf{\texttt{BOTH\_CS}} cuts both median and P95 foreground block-span by $+35.02\%$ to $+35.65\%$ in the primary synthetic benchmark, lifts effective logical background throughput by $+8.3\%$--$8.4\%$, passes a clean 0\%-write null negative control, and holds on an FP32 Embedding-Bag workload ($+5.37\%$--$6.40\%$; $+8.90\%$--$9.08\%$ with a 1~ms head-start where single-factor policies vanish). Boundary probes confirm that \texttt{.cs} hints are workload-dependent---avoid them when FG reaches L2 capacity ($\ge 4$~MiB) or when BG relies heavily on L2 reuse.
+
+Key future work includes: (1) adding a full L2-cache flush and blocked steady-state execution mode between trials to eliminate cross-trial carryover, (2) directly comparing copy-add (\texttt{d\_bg\_in}/\texttt{d\_bg\_out}) against true in-place read-modify-write background kernels, (3) collecting bare-metal Nsight Compute / CUPTI L2 hit-rate and write-back counters with locked clocks, and (4) benchmarking Ampere (\texttt{sm\_80}) and Hopper (\texttt{sm\_90}) GPUs to compare software \texttt{.cs} hints against hardware \texttt{cudaAccessPolicyWindow} partitioning.
+
+% ============================================================
+% APPENDIX A: REPRODUCTION GUIDE
+% ============================================================
+\appendix
+\chapter{Build and Reproduction Guide}
+
+\section{Building the Four CUDA Binaries}
+On any NVIDIA Tesla~T4 (\texttt{sm\_75}) host with CUDA Toolkit $\ge 11.x$, compile the four verbatim sources from \texttt{colab/src/} and verify lowered Turing evict-first instructions:
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize,caption={Compilation and SASS audit commands}]
+nvcc -O2 -arch=sm_75 colab/src/stage4_experiments.cu -o stage4_experiments
+nvcc -O2 -arch=sm_75 colab/src/research_write_pressure.cu -o research_write_pressure
+nvcc -O2 -arch=sm_75 colab/src/research_embedding_bag.cu -o research_embedding_bag
+nvcc -O2 -arch=sm_75 colab/src/research_embedding_headstart.cu -o research_embedding_headstart
+cuobjdump --dump-sass stage4_experiments | grep -E "LDG\.E\.EF\.SYS|STG\.E\.EF\.SYS"
+\end{lstlisting}
+
+\section{Google Colab Reproduction (Zero Zip Uploads)}
+Upload \texttt{colab/CacheQoS\_Fresh\_Run.ipynb} to Google Colab, select \textbf{Runtime $\to$ Change runtime type $\to$ T4 GPU}, and run all 6 cells: Cell~1 mounts Google Drive (\texttt{SAVE\_TO\_DRIVE = True}) and logs \texttt{nvidia-smi}/\texttt{nvcc}; Cell~2 materializes and SHA-256-verifies all four \texttt{.cu} files plus \texttt{analyze\_and\_export.py}; Cell~3 compiles for \texttt{sm\_75} and asserts \texttt{LDG.E.EF.SYS}/\texttt{STG.E.EF.SYS}; Cell~4 runs \texttt{FAST\_DEMO} ($\approx 68$~s) or \texttt{FULL\_CONFIRM} (all 22 runs); Cell~5 exports \texttt{dashboard\_data.json}; and Cell~6 renders inline sanity plots.
+
+\section{Launching CacheQoS Studio Locally}
+To regenerate static JSON assets from \texttt{OLD/CacheQoS\_Final\_T4.zip} and launch the offline web studio (no GPU required):
+\begin{lstlisting}[language=bash,caption={CacheQoS Studio static build and launch}]
+python frontend/scripts/build_static_data.py
+npm install --prefix frontend && npm run build --prefix frontend
+npm run preview --prefix frontend -- --port 4173
+\end{lstlisting}
+
+\clearpage
+\section{Verified Source SHA-256 Inventory}
+Table~\ref{tab:hashes} lists the exact SHA-256 digests verified across \texttt{OLD/CacheQoS\_Final\_T4.zip}, \texttt{colab/src/}, and \texttt{colab/CacheQoS\_Fresh\_Run.ipynb}.
+
+\begin{table}[H]
+\centering
+\caption{Verified SHA-256 hashes of the four standalone CUDA C++ source files}
+\label{tab:hashes}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lr>{\ttfamily\footnotesize}l}
+\toprule
+\textbf{Source File} & \textbf{Bytes} & \textbf{\normalfont\textbf{SHA-256 Digest}} \\
+\midrule
+\texttt{stage4\_experiments.cu}           & 29,235 & d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc \\
+\texttt{research\_write\_pressure.cu}     & 34,388 & ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e \\
+\texttt{research\_embedding\_bag.cu}      & 38,642 & cefb367bcd2de6a792c35bd2f9b296cdb9c2e54e070e9156fc1dead8be3d8a0a \\
+\texttt{research\_embedding\_headstart.cu}& 41,041 & 8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\begingroup
+\small
+\setstretch{1.03}
+\begin{thebibliography}{15}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{chen2017prophet} Q.~Chen, H.~Yang, M.~Guo, R.~S.~Kannan, J.~Mars, and L.~Tang, ``Prophet: Precise QoS prediction on non-preemptive accelerators to improve utilization in warehouse-scale computers,'' in \textit{Proc.\ 22nd ACM Int.\ Conf.\ Architectural Support for Programming Languages and Operating Systems (ASPLOS '17)}, pp.~17--32, 2017.
+\bibitem{elvinger2025socc} V.~Elvinger et al., ``Measuring GPU performance interference in multi-tenant environments,'' in \textit{Proc.\ ACM Symp.\ Cloud Computing (SoCC '25)}, 2025.
+\bibitem{jog2015memsys} A.~Jog, O.~Kayiran, A.~Pattnaik, M.~T.~Kandemir, O.~Mutlu, R.~Iyer, and C.~R.~Das, ``Anatomy of GPU memory system for multi-application execution,'' in \textit{Proc.\ Int.\ Symp.\ Memory Systems (MEMSYS '15)}, pp.~223--234, 2015.
+\bibitem{wang2017isca} H.~Wang, F.~Luo, M.~Ibrahim, O.~Kayiran, and A.~Jog, ``Quality of service support for fine-grained sharing on GPUs,'' in \textit{Proc.\ 44th Annu.\ Int.\ Symp.\ Computer Architecture (ISCA '17)}, pp.~269--281, 2017.
+\bibitem{jia2019turing} Z.~Jia, M.~Maggioni, J.~Smith, and D.~P.~Scarpazza, ``Dissecting the NVIDIA Turing T4 GPU via microbenchmarking,'' arXiv preprint arXiv:1903.07486, 2019.
+\bibitem{xie2015hpca} X.~Xie, Y.~Liang, Y.~Wang, G.~Sun, and T.~Wang, ``Coordinated static and dynamic cache bypassing for GPUs,'' in \textit{Proc.\ IEEE 21st Int.\ Symp.\ High Performance Computer Architecture (HPCA)}, pp.~76--88, 2015.
+\bibitem{li2015sc} C.~Li, S.~L.~Song, H.~Dai, A.~Sidelnik, S.~K.~S.~Hari, and H.~Zhou, ``Locality-driven dynamic GPU cache bypassing,'' in \textit{Proc.\ Int.\ Conf.\ High Performance Computing, Networking, Storage and Analysis (SC '15)}, pp.~67--77, 2015.
+\bibitem{nvidia_ptx} NVIDIA Corporation, ``Parallel Thread Execution (PTX) ISA: Cache Operators,'' Official CUDA Documentation, 2025.
+\bibitem{jia2012ics} W.~Jia, K.~A.~Shaw, and M.~Martonosi, ``Characterizing and improving the use of demand-fetched caches in GPUs,'' in \textit{Proc.\ 26th ACM Int.\ Conf.\ Supercomputing (ICS '12)}, pp.~15--24, 2012.
+\bibitem{naumov2019dlrm} M.~Naumov et al., ``Deep learning recommendation model for personalization and recommendation systems,'' arXiv preprint arXiv:1906.00091, 2019.
+\bibitem{strati2026mosaic} F.~Strati et al., ``Mosaic: Fine-grained GPU sharing and interference mitigation,'' arXiv preprint arXiv:2610.07504, 2026.
+\bibitem{kunsch1989bootstrap} H.~R.~K{\"u}nsch, ``The jackknife and the bootstrap for general stationary observations,'' \textit{The Annals of Statistics}, vol.~17, no.~3, pp.~1217--1241, 1989.
+\bibitem{politis1994stationary} D.~N.~Politis and J.~P.~Romano, ``The stationary bootstrap,'' \textit{J.\ American Statistical Association}, vol.~89, no.~428, pp.~1303--1313, 1994.
+\bibitem{wilcoxon1945} F.~Wilcoxon, ``Individual comparisons by ranking methods,'' \textit{Biometrics Bulletin}, vol.~1, no.~6, pp.~80--83, 1945.
+\bibitem{holm1979} S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \textit{Scandinavian J.\ Statistics}, vol.~6, no.~2, pp.~65--70, 1979.
+\end{thebibliography}
+\endgroup
+
+\end{document}

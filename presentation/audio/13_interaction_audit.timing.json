@@ -1,0 +1,42 @@
+{
+  "id": "13_interaction_audit",
+  "duration_sec": 53.04,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 16.7759807,
+      "end_sec": 16.8759807,
+      "text": "Here is the bird's-eye view of the 2-by-2 interaction contrast, delta int, across all 22 confirmation runs: green bars to the left mean strong super-additive synergy, gray near zero is our 0-percent write control, and rose to the right is the reuse-heavy sub-additive regime."
+    },
+    {
+      "start_sec": 16.8759807,
+      "duration_sec": 6.0416667,
+      "end_sec": 22.9176474,
+      "text": "Now here is the coolest catch from our own code audit: why was LOAD C S so bimodal in stage4 main?"
+    },
+    {
+      "start_sec": 22.9176474,
+      "duration_sec": 9.0686276,
+      "end_sec": 31.986275,
+      "text": "Because prime fg only primes the 2-megabyte Foreground buffer \u2014 it never flushes the other half of the 4-megabyte L2 cache between randomized modes!"
+    },
+    {
+      "start_sec": 31.9862751,
+      "duration_sec": 8.2352942,
+      "end_sec": 40.2215693,
+      "text": "When LOAD C S runs right after another LOAD C S trial, 100 percent of trials jump to 4.13 milliseconds \u2014 matching DEFAULT!"
+    },
+    {
+      "start_sec": 40.2215693,
+      "duration_sec": 3.9828432,
+      "end_sec": 44.2044125,
+      "text": "Right after BOTH C S, only 4.5 percent spike."
+    },
+    {
+      "start_sec": 44.2044125,
+      "duration_sec": 8.8725491,
+      "end_sec": 53.0769616,
+      "text": "That means in clean steady state, LOAD C S is essentially zero and BOTH C S's true synergy is even stronger, around 38 percent!"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "15_studio_demo",
+  "duration_sec": 52.248,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 12.3529414,
+      "end_sec": 12.4529414,
+      "text": "After Colab finishes \u2014 or even on a laptop with zero GPU \u2014 you can explore every single number in Cache QoS Studio, our offline React, Vite, Tailwind, and Recharts web app inside frontend."
+    },
+    {
+      "start_sec": 12.4029414,
+      "duration_sec": 5.7720589,
+      "end_sec": 18.1750003,
+      "text": "Launch it with one command: N-P-M run preview prefix frontend port 4173."
+    },
+    {
+      "start_sec": 18.1750003,
+      "duration_sec": 28.8602946,
+      "end_sec": 47.0352949,
+      "text": "It opens directly onto five tabs: GPU Live Replay with the 40-SM grid and live round scrubber; 2-by-2 Factorial and Boundary Lab covering every chart; PTX to SASS ISA Proof with highlighted E-F assembly; the Cache Policy Advisor that recommends BOTH C S, LOAD C S, or avoiding dot C S from real data; and the SHA-256 Reproducibility Auditor showing 102 out of 102 verified files."
+    },
+    {
+      "start_sec": 47.0352949,
+      "duration_sec": 5.2450981,
+      "end_sec": 52.280393,
+      "text": "Click Load Colab JSON in the header to swap in your own dashboard data dot json instantly!"
+    }
+  ]
+}

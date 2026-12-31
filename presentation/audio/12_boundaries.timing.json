@@ -1,0 +1,60 @@
+{
+  "id": "12_boundaries",
+  "duration_sec": 59.28,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 2.5367647,
+      "end_sec": 2.6367647,
+      "text": "Good science tells you when a trick stops working."
+    },
+    {
+      "start_sec": 2.5867647,
+      "duration_sec": 4.2156863,
+      "end_sec": 6.802451,
+      "text": "We ran two exploratory single-seed probes to map the failure boundaries."
+    },
+    {
+      "start_sec": 6.8024511,
+      "duration_sec": 6.4583334,
+      "end_sec": 13.2607845,
+      "text": "First, on the left, we swept Foreground working-set size from 512 kilobytes up to 8 megabytes."
+    },
+    {
+      "start_sec": 13.2607845,
+      "duration_sec": 2.5857843,
+      "end_sec": 15.8465688,
+      "text": "At 512 kilobytes it's neutral."
+    },
+    {
+      "start_sec": 15.8465689,
+      "duration_sec": 5.1470589,
+      "end_sec": 20.9936278,
+      "text": "At 2 megabytes \u2014 half of L2 \u2014 BOTH C S peaks at plus 35 percent."
+    },
+    {
+      "start_sec": 20.9936278,
+      "duration_sec": 11.4705884,
+      "end_sec": 32.4642162,
+      "text": "But at 4 megabytes, equal to total T4 L2 capacity, Foreground starts self-evicting and dot C S actually gets slightly worse by minus 1.2 to minus 1.3 percent!"
+    },
+    {
+      "start_sec": 32.4642162,
+      "duration_sec": 4.5955883,
+      "end_sec": 37.0598045,
+      "text": "At 8 megabytes it's negligible and overlap drops to around 70 percent."
+    },
+    {
+      "start_sec": 37.0598046,
+      "duration_sec": 15.1348042,
+      "end_sec": 52.1946088,
+      "text": "Second, on the right, when Background reuses a tiny 1-megabyte buffer for 512 passes, LOAD C S tanks Background throughput from 300.5 down to 240.6 gigabytes per second \u2014 almost 20 percent slower!"
+    },
+    {
+      "start_sec": 52.1946088,
+      "duration_sec": 7.1200981,
+      "end_sec": 59.3147069,
+      "text": "While BOTH C S spikes to 464.8 gigabytes per second logical, showing a sub-additive interaction."
+    }
+  ]
+}

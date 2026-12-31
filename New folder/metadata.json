@@ -1,0 +1,6 @@
+{
+  "name": "CacheQoS — GPU L2 Cache Isolation Workbench",
+  "description": "Interactive CUDA L2 cache QoS benchmark dashboard and viva demonstration suite for Tesla T4 (sm_75) eviction-hint experiments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

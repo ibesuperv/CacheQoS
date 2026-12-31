@@ -1,0 +1,30 @@
+{
+  "id": "03_t4_hardware",
+  "duration_sec": 41.04,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 12.2181374,
+      "end_sec": 12.3181374,
+      "text": "Newer data-center GPUs like Ampere and Hopper have hardware features \u2014 Multi-Instance GPU, or MIG, and cuda Access Policy Window \u2014 that let you physically carve up or pin part of the L2 cache."
+    },
+    {
+      "start_sec": 12.2681374,
+      "duration_sec": 14.4240198,
+      "end_sec": 26.6921572,
+      "text": "The commodity NVIDIA Tesla T4 we get on Google Colab is Turing architecture, S M 75, with 40 SMs, 4,096 kilobytes of unified L2 cache, and 15 gigabytes of GDDR6 memory."
+    },
+    {
+      "start_sec": 26.6921573,
+      "duration_sec": 5.9313726,
+      "end_sec": 32.6235299,
+      "text": "It reports persisting L2 Cache Max Size equals zero \u2014 so there is no hardware L2 partitioning."
+    },
+    {
+      "start_sec": 32.62353,
+      "duration_sec": 8.4191178,
+      "end_sec": 41.0426478,
+      "text": "That's the core question of Cache QoS: can a pure software instruction hint inside the Background kernel protect the Foreground kernel on real T4 silicon?"
+    }
+  ]
+}

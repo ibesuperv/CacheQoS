@@ -1,0 +1,54 @@
+{
+  "id": "04_what_is_cs",
+  "duration_sec": 50.136,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 2.6102941,
+      "end_sec": 2.7102941,
+      "text": "Here's the secret sauce, explained simply."
+    },
+    {
+      "start_sec": 2.6602941,
+      "duration_sec": 11.3357845,
+      "end_sec": 13.9960786,
+      "text": "When you compile CUDA C++, N-V-C-C translates your code into PTX \u2014 NVIDIA's portable virtual assembly \u2014 and then into SASS, the actual machine code that runs on the GPU."
+    },
+    {
+      "start_sec": 13.9960786,
+      "duration_sec": 5.0,
+      "end_sec": 18.9960786,
+      "text": "In PTX, every global memory load or store accepts a tiny cache-operator tag."
+    },
+    {
+      "start_sec": 18.9960787,
+      "duration_sec": 3.4558824,
+      "end_sec": 22.4519611,
+      "text": "Default loads use dot C A, meaning cache at all levels."
+    },
+    {
+      "start_sec": 22.4519612,
+      "duration_sec": 4.375,
+      "end_sec": 26.8269612,
+      "text": "Default stores use dot W B, meaning write-back with normal priority."
+    },
+    {
+      "start_sec": 26.8269612,
+      "duration_sec": 7.6838236,
+      "end_sec": 34.5107848,
+      "text": "Our Foreground kernel uses dot C G on its loads, bypassing private SM-level L1 so we isolate shared L2 behavior."
+    },
+    {
+      "start_sec": 34.5107849,
+      "duration_sec": 8.9950982,
+      "end_sec": 43.5058831,
+      "text": "And dot C S stands for cache streaming: it politely tells the GPU, I probably won't reuse this data \u2014 mark it evict-first so you can kick it out early."
+    },
+    {
+      "start_sec": 43.5058831,
+      "duration_sec": 6.6421569,
+      "end_sec": 50.14804,
+      "text": "Crucial caveat: dot C S is strictly a hint, NOT a guaranteed bypass and NOT hard cache isolation!"
+    }
+  ]
+}

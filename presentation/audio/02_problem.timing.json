@@ -1,0 +1,36 @@
+{
+  "id": "02_problem",
+  "duration_sec": 44.688,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 11.0416668,
+      "end_sec": 11.1416668,
+      "text": "Imagine a kitchen with 40 chefs \u2014 those are the Tesla T4's 40 Streaming Multiprocessors, or SMs \u2014 and just one tiny 4-megabyte countertop in the middle: the shared L2 cache."
+    },
+    {
+      "start_sec": 11.0916668,
+      "duration_sec": 10.5392158,
+      "end_sec": 21.6308826,
+      "text": "Now suppose Chef Team A runs an urgent, latency-sensitive job called Foreground using 16 chefs, while Team B runs a giant bulk warehouse job called Background using 24 chefs."
+    },
+    {
+      "start_sec": 21.6308827,
+      "duration_sec": 14.8039218,
+      "end_sec": 36.4348045,
+      "text": "Even though they run on two separate CUDA streams with zero shared SMs, Team B keeps dumping 64 megabytes of fresh ingredients onto that tiny 4-megabyte countertop, knocking Team A's 2-megabyte tools onto the floor in slow GDDR6 memory."
+    },
+    {
+      "start_sec": 36.4348046,
+      "duration_sec": 0.9436274,
+      "end_sec": 37.378432,
+      "text": "The result?"
+    },
+    {
+      "start_sec": 37.378432,
+      "duration_sec": 7.3161766,
+      "end_sec": 44.6946086,
+      "text": "Foreground balloons from 1.68 milliseconds to over 4.13 milliseconds \u2014 nearly two-and-a-half times slower!"
+    }
+  ]
+}

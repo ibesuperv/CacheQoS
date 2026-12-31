@@ -1,0 +1,1379 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T07:22:11.596026+00:00",
+  "run_dir": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014",
+  "summary": {
+    "num_runs": 6,
+    "total_rows": 1575,
+    "valid_rows": 1575,
+    "rejected_rows": 0,
+    "families": {
+      "embedding_headstart": [
+        "hs_d0_demo_s42",
+        "hs_d1000_demo_s42"
+      ],
+      "synthetic_main": [
+        "stage4_main_demo_s42"
+      ],
+      "write_pressure": [
+        "wp0_demo_s42",
+        "wp100_demo_s42",
+        "wp25_demo_s42"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "run_id": "hs_d0_demo_s42",
+      "csv_file": "hs_d0_demo_s42.csv",
+      "meta_file": "hs_d0_demo_s42.meta.json",
+      "family": "embedding_headstart",
+      "bg_gbps_source_column": "bg_eff_logical_rw_gbps",
+      "total_rows": 225,
+      "valid_rows": 225,
+      "rejected_rows": 0,
+      "metadata": {
+        "gpu_name": "Tesla T4",
+        "compute_capability": "7.5",
+        "sm_count": 40,
+        "l2_cache_bytes": 4194304,
+        "cuda_runtime_version": 13000,
+        "cuda_driver_version": 13000,
+        "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+        "source_sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554",
+        "rounds": 25,
+        "warmup": 10,
+        "seed": 42,
+        "data_seed": 1337,
+        "fg_workload": "embedding_bag_sum_fp32",
+        "num_rows": 4096,
+        "emb_dim": 128,
+        "num_bags": 1024,
+        "bag_size": 64,
+        "fg_table_bytes": 2097152,
+        "fg_indices_bytes": 262144,
+        "fg_output_bytes": 524288,
+        "fg_logical_table_read_bytes_per_batch": 33554432,
+        "fg_blocks": 16,
+        "bg_mb": 64,
+        "bg_passes": 32,
+        "bg_blocks": 24,
+        "threads": 256,
+        "write_percent": 100,
+        "requested_fg_delay_us": 0,
+        "bg_logical_read_bytes_per_trial": 2147483648,
+        "bg_logical_bulk_write_bytes_per_trial": 2147483648,
+        "bg_checksum_store_bytes_per_trial": 24576,
+        "partial_overlap_threshold_pct": 95,
+        "rejected_trials": 0,
+        "csv_path": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014/hs_d0_demo_s42.csv"
+      },
+      "fg_solo": {
+        "n": 25,
+        "fg_span_p50_ms": 0.0716,
+        "fg_span_p95_ms": 0.07308,
+        "fg_span_p99_ms": 0.0732,
+        "fg_event_p50_ms": 0.0758,
+        "fg_event_p95_ms": 0.08108
+      },
+      "policies": {
+        "DEFAULT": {
+          "n": 25,
+          "fg_span_p50_ms": 0.0942,
+          "fg_span_p95_ms": 0.0963,
+          "fg_span_p99_ms": 0.09729,
+          "fg_event_p50_ms": 0.0983,
+          "fg_event_p95_ms": 0.10056,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.0,
+          "paired_saving_p50_us": 0.0,
+          "paired_win_pct": 0.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 96.624,
+          "bg_eff_gbps_solo": 96.577,
+          "bg_eff_gbps_trial_p50": 96.737,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 9.02,
+          "headstart_us_p50": 10.24,
+          "headstart_us_max": 15.14
+        },
+        "LOAD_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 0.0893,
+          "fg_span_p95_ms": 0.09236,
+          "fg_span_p99_ms": 0.09362,
+          "fg_event_p50_ms": 0.0935,
+          "fg_event_p95_ms": 0.09656,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 4.541,
+          "paired_saving_p50_us": 4.2,
+          "paired_win_pct": 92.0,
+          "unpaired_p50_reduction_pct": 5.202,
+          "bg_eff_gbps": 103.869,
+          "bg_eff_gbps_solo": 103.894,
+          "bg_eff_gbps_trial_p50": 103.96,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 8.42,
+          "headstart_us_p50": 10.43,
+          "headstart_us_max": 13.98
+        },
+        "STORE_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 0.0922,
+          "fg_span_p95_ms": 0.09594,
+          "fg_span_p99_ms": 0.09767,
+          "fg_event_p50_ms": 0.0963,
+          "fg_event_p95_ms": 0.10214,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 1.142,
+          "paired_saving_p50_us": 1.1,
+          "paired_win_pct": 68.0,
+          "unpaired_p50_reduction_pct": 2.123,
+          "bg_eff_gbps": 96.568,
+          "bg_eff_gbps_solo": 96.526,
+          "bg_eff_gbps_trial_p50": 96.656,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 8.19,
+          "headstart_us_p50": 10.46,
+          "headstart_us_max": 21.57
+        },
+        "BOTH_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 0.0853,
+          "fg_span_p95_ms": 0.09084,
+          "fg_span_p99_ms": 0.09181,
+          "fg_event_p50_ms": 0.0896,
+          "fg_event_p95_ms": 0.0953,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 8.795,
+          "paired_saving_p50_us": 8.1,
+          "paired_win_pct": 92.0,
+          "unpaired_p50_reduction_pct": 9.448,
+          "bg_eff_gbps": 104.092,
+          "bg_eff_gbps_solo": 103.787,
+          "bg_eff_gbps_trial_p50": 104.216,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 8.16,
+          "headstart_us_p50": 10.88,
+          "headstart_us_max": 16.35
+        }
+      },
+      "interaction": {
+        "formula": "BOTH_CS - LOAD_CS - STORE_CS + DEFAULT",
+        "paired_n": 25,
+        "delta_int_p50_ms": -0.0011,
+        "delta_int_p50_us": -1.1,
+        "delta_int_p05_us": -9.26,
+        "delta_int_p95_us": 4.74,
+        "delta_int_pct_of_default": -1.168,
+        "regime": "super_additive"
+      },
+      "carryover_by_prev_config": {
+        "LOAD_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 0.0873
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 2,
+            "fg_span_p50_ms": 0.08835
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0924
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 0.08795
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 0.0892
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0901
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 0.0893
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0859
+          }
+        },
+        "BOTH_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.084
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 1,
+            "fg_span_p50_ms": 0.0848
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0906
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 0.08455
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 0.0858
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 0.086
+          },
+          "FG_PLUS_BG_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0905
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 0.084
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0854
+          }
+        }
+      }
+    },
+    {
+      "run_id": "hs_d1000_demo_s42",
+      "csv_file": "hs_d1000_demo_s42.csv",
+      "meta_file": "hs_d1000_demo_s42.meta.json",
+      "family": "embedding_headstart",
+      "bg_gbps_source_column": "bg_eff_logical_rw_gbps",
+      "total_rows": 225,
+      "valid_rows": 225,
+      "rejected_rows": 0,
+      "metadata": {
+        "gpu_name": "Tesla T4",
+        "compute_capability": "7.5",
+        "sm_count": 40,
+        "l2_cache_bytes": 4194304,
+        "cuda_runtime_version": 13000,
+        "cuda_driver_version": 13000,
+        "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+        "source_sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554",
+        "rounds": 25,
+        "warmup": 10,
+        "seed": 42,
+        "data_seed": 1337,
+        "fg_workload": "embedding_bag_sum_fp32",
+        "num_rows": 4096,
+        "emb_dim": 128,
+        "num_bags": 1024,
+        "bag_size": 64,
+        "fg_table_bytes": 2097152,
+        "fg_indices_bytes": 262144,
+        "fg_output_bytes": 524288,
+        "fg_logical_table_read_bytes_per_batch": 33554432,
+        "fg_blocks": 16,
+        "bg_mb": 64,
+        "bg_passes": 32,
+        "bg_blocks": 24,
+        "threads": 256,
+        "write_percent": 100,
+        "requested_fg_delay_us": 1000,
+        "bg_logical_read_bytes_per_trial": 2147483648,
+        "bg_logical_bulk_write_bytes_per_trial": 2147483648,
+        "bg_checksum_store_bytes_per_trial": 24576,
+        "partial_overlap_threshold_pct": 95,
+        "rejected_trials": 0,
+        "csv_path": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014/hs_d1000_demo_s42.csv"
+      },
+      "fg_solo": {
+        "n": 25,
+        "fg_span_p50_ms": 0.0717,
+        "fg_span_p95_ms": 0.0746,
+        "fg_span_p99_ms": 0.07488,
+        "fg_event_p50_ms": 0.0758,
+        "fg_event_p95_ms": 0.07778
+      },
+      "policies": {
+        "DEFAULT": {
+          "n": 25,
+          "fg_span_p50_ms": 0.1036,
+          "fg_span_p95_ms": 0.10448,
+          "fg_span_p99_ms": 0.10572,
+          "fg_event_p50_ms": 0.1074,
+          "fg_event_p95_ms": 0.1085,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.0,
+          "paired_saving_p50_us": 0.0,
+          "paired_win_pct": 0.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 96.028,
+          "bg_eff_gbps_solo": 96.166,
+          "bg_eff_gbps_trial_p50": 96.116,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 1007.62,
+          "headstart_us_p50": 1009.7,
+          "headstart_us_max": 1014.72
+        },
+        "LOAD_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 0.1036,
+          "fg_span_p95_ms": 0.1044,
+          "fg_span_p99_ms": 0.10577,
+          "fg_event_p50_ms": 0.1076,
+          "fg_event_p95_ms": 0.10946,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.383,
+          "paired_saving_p50_us": 0.4,
+          "paired_win_pct": 52.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 103.319,
+          "bg_eff_gbps_solo": 103.373,
+          "bg_eff_gbps_trial_p50": 103.466,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 1007.58,
+          "headstart_us_p50": 1009.66,
+          "headstart_us_max": 1014.56
+        },
+        "STORE_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 0.1038,
+          "fg_span_p95_ms": 0.1058,
+          "fg_span_p99_ms": 0.10623,
+          "fg_event_p50_ms": 0.1068,
+          "fg_event_p95_ms": 0.10978,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": -0.098,
+          "paired_saving_p50_us": -0.1,
+          "paired_win_pct": 40.0,
+          "unpaired_p50_reduction_pct": -0.193,
+          "bg_eff_gbps": 95.994,
+          "bg_eff_gbps_solo": 96.078,
+          "bg_eff_gbps_trial_p50": 96.121,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 1007.62,
+          "headstart_us_p50": 1009.66,
+          "headstart_us_max": 1014.85
+        },
+        "BOTH_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 0.0942,
+          "fg_span_p95_ms": 0.09576,
+          "fg_span_p99_ms": 0.0961,
+          "fg_event_p50_ms": 0.0983,
+          "fg_event_p95_ms": 0.10004,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 8.809,
+          "paired_saving_p50_us": 9.1,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 9.073,
+          "bg_eff_gbps": 103.559,
+          "bg_eff_gbps_solo": 103.322,
+          "bg_eff_gbps_trial_p50": 103.661,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": 1007.65,
+          "headstart_us_p50": 1009.66,
+          "headstart_us_max": 1017.86
+        }
+      },
+      "interaction": {
+        "formula": "BOTH_CS - LOAD_CS - STORE_CS + DEFAULT",
+        "paired_n": 25,
+        "delta_int_p50_ms": -0.0085,
+        "delta_int_p50_us": -8.5,
+        "delta_int_p05_us": -12.1,
+        "delta_int_p95_us": -5.04,
+        "delta_int_pct_of_default": -8.244,
+        "regime": "super_additive"
+      },
+      "carryover_by_prev_config": {
+        "LOAD_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 0.1044
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 2,
+            "fg_span_p50_ms": 0.1043
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.1038
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 0.10315
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 0.1036
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 0.1024
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 0.1024
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 0.1036
+          }
+        },
+        "BOTH_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0942
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 1,
+            "fg_span_p50_ms": 0.0942
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0942
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 0.0944
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 0.0952
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0956
+          },
+          "FG_PLUS_BG_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0942
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 0.09485
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 0.0942
+          }
+        }
+      }
+    },
+    {
+      "run_id": "stage4_main_demo_s42",
+      "csv_file": "stage4_main_demo_s42.csv",
+      "meta_file": "stage4_main_demo_s42.meta.json",
+      "family": "synthetic_main",
+      "bg_gbps_source_column": "bg_eff_rw_gbps",
+      "total_rows": 450,
+      "valid_rows": 450,
+      "rejected_rows": 0,
+      "metadata": {
+        "gpu_name": "Tesla T4",
+        "compute_capability": "7.5",
+        "sm_count": 40,
+        "l2_cache_bytes": 4194304,
+        "cuda_runtime_version": 13000,
+        "cuda_driver_version": 13000,
+        "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+        "source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+        "rounds": 50,
+        "warmup": 20,
+        "seed": 42,
+        "fg_kb": 2048,
+        "fg_passes": 64,
+        "fg_blocks": 16,
+        "bg_mb": 64,
+        "bg_passes": 8,
+        "bg_blocks": 24,
+        "threads": 256,
+        "partial_overlap_threshold_pct": 95,
+        "rejected_trials": 0,
+        "csv_path": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014/stage4_main_demo_s42.csv"
+      },
+      "fg_solo": {
+        "n": 50,
+        "fg_span_p50_ms": 1.6691,
+        "fg_span_p95_ms": 1.67413,
+        "fg_span_p99_ms": 1.68135,
+        "fg_event_p50_ms": 1.67405,
+        "fg_event_p95_ms": 1.68593
+      },
+      "policies": {
+        "DEFAULT": {
+          "n": 50,
+          "fg_span_p50_ms": 4.1276,
+          "fg_span_p95_ms": 4.14536,
+          "fg_span_p99_ms": 4.14866,
+          "fg_event_p50_ms": 4.1329,
+          "fg_event_p95_ms": 4.15008,
+          "paired_n": 50,
+          "paired_reduction_p50_pct": 0.0,
+          "paired_saving_p50_us": 0.0,
+          "paired_win_pct": 0.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 96.611,
+          "bg_eff_gbps_solo": 97.518,
+          "bg_eff_gbps_trial_p50": 96.609,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "LOAD_CS": {
+          "n": 50,
+          "fg_span_p50_ms": 3.6216,
+          "fg_span_p95_ms": 4.12439,
+          "fg_span_p99_ms": 4.13901,
+          "fg_event_p50_ms": 3.627,
+          "fg_event_p95_ms": 4.13,
+          "paired_n": 50,
+          "paired_reduction_p50_pct": 12.224,
+          "paired_saving_p50_us": 504.35,
+          "paired_win_pct": 94.0,
+          "unpaired_p50_reduction_pct": 12.259,
+          "bg_eff_gbps": 104.283,
+          "bg_eff_gbps_solo": 104.66,
+          "bg_eff_gbps_trial_p50": 104.351,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "STORE_CS": {
+          "n": 50,
+          "fg_span_p50_ms": 4.12465,
+          "fg_span_p95_ms": 4.1524,
+          "fg_span_p99_ms": 4.15837,
+          "fg_event_p50_ms": 4.1287,
+          "fg_event_p95_ms": 4.16092,
+          "paired_n": 50,
+          "paired_reduction_p50_pct": 0.015,
+          "paired_saving_p50_us": 0.6,
+          "paired_win_pct": 50.0,
+          "unpaired_p50_reduction_pct": 0.071,
+          "bg_eff_gbps": 96.602,
+          "bg_eff_gbps_solo": 97.462,
+          "bg_eff_gbps_trial_p50": 96.587,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "BOTH_CS": {
+          "n": 50,
+          "fg_span_p50_ms": 2.6535,
+          "fg_span_p95_ms": 2.69983,
+          "fg_span_p99_ms": 2.70879,
+          "fg_event_p50_ms": 2.65915,
+          "fg_event_p95_ms": 2.70355,
+          "paired_n": 50,
+          "paired_reduction_p50_pct": 35.861,
+          "paired_saving_p50_us": 1479.05,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 35.713,
+          "bg_eff_gbps": 104.605,
+          "bg_eff_gbps_solo": 104.555,
+          "bg_eff_gbps_trial_p50": 104.625,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        }
+      },
+      "interaction": {
+        "formula": "BOTH_CS - LOAD_CS - STORE_CS + DEFAULT",
+        "paired_n": 50,
+        "delta_int_p50_ms": -0.98195,
+        "delta_int_p50_us": -981.95,
+        "delta_int_p05_us": -1489.76,
+        "delta_int_p95_us": -208.42,
+        "delta_int_pct_of_default": -23.799,
+        "regime": "super_additive"
+      },
+      "carryover_by_prev_config": {
+        "LOAD_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 3.371
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 4,
+            "fg_span_p50_ms": 4.0041
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 4.1288
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 3.2889
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 8,
+            "fg_span_p50_ms": 3.2782
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 7,
+            "fg_span_p50_ms": 3.627
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 10,
+            "fg_span_p50_ms": 3.6027
+          },
+          "FG_SOLO": {
+            "n": 6,
+            "fg_span_p50_ms": 3.3812
+          }
+        },
+        "BOTH_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 2.54225
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 2.6628
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 2.6646
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 9,
+            "fg_span_p50_ms": 2.6398
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 2.5068
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 6,
+            "fg_span_p50_ms": 2.64805
+          },
+          "FG_PLUS_BG_LOAD_CS": {
+            "n": 7,
+            "fg_span_p50_ms": 2.6623
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 2.6358
+          },
+          "FG_SOLO": {
+            "n": 7,
+            "fg_span_p50_ms": 2.6638
+          }
+        }
+      }
+    },
+    {
+      "run_id": "wp0_demo_s42",
+      "csv_file": "wp0_demo_s42.csv",
+      "meta_file": "wp0_demo_s42.meta.json",
+      "family": "write_pressure",
+      "bg_gbps_source_column": "bg_eff_logical_rw_gbps",
+      "total_rows": 225,
+      "valid_rows": 225,
+      "rejected_rows": 0,
+      "metadata": {
+        "gpu_name": "Tesla T4",
+        "compute_capability": "7.5",
+        "sm_count": 40,
+        "l2_cache_bytes": 4194304,
+        "cuda_runtime_version": 13000,
+        "cuda_driver_version": 13000,
+        "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+        "source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+        "rounds": 25,
+        "warmup": 10,
+        "seed": 42,
+        "fg_kb": 2048,
+        "fg_passes": 64,
+        "fg_blocks": 16,
+        "bg_mb": 64,
+        "bg_passes": 32,
+        "bg_blocks": 24,
+        "threads": 256,
+        "write_percent": 0,
+        "bg_logical_read_bytes_per_trial": 2147483648,
+        "bg_logical_bulk_write_bytes_per_trial": 0,
+        "bg_checksum_store_bytes_per_trial": 24576,
+        "partial_overlap_threshold_pct": 95,
+        "rejected_trials": 0,
+        "csv_path": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014/wp0_demo_s42.csv"
+      },
+      "fg_solo": {
+        "n": 25,
+        "fg_span_p50_ms": 1.6773,
+        "fg_span_p95_ms": 1.67868,
+        "fg_span_p99_ms": 1.67878,
+        "fg_event_p50_ms": 1.6846,
+        "fg_event_p95_ms": 1.68606
+      },
+      "policies": {
+        "DEFAULT": {
+          "n": 25,
+          "fg_span_p50_ms": 2.4166,
+          "fg_span_p95_ms": 2.63056,
+          "fg_span_p99_ms": 3.06497,
+          "fg_event_p50_ms": 2.4217,
+          "fg_event_p95_ms": 2.63798,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.0,
+          "paired_saving_p50_us": 0.0,
+          "paired_win_pct": 0.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 62.906,
+          "bg_eff_gbps_solo": 62.95,
+          "bg_eff_gbps_trial_p50": 62.913,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "LOAD_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 1.6547,
+          "fg_span_p95_ms": 1.6548,
+          "fg_span_p99_ms": 1.6548,
+          "fg_event_p50_ms": 1.6605,
+          "fg_event_p95_ms": 1.66208,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 31.524,
+          "paired_saving_p50_us": 761.8,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 31.528,
+          "bg_eff_gbps": 70.754,
+          "bg_eff_gbps_solo": 70.763,
+          "bg_eff_gbps_trial_p50": 70.764,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "STORE_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 2.4616,
+          "fg_span_p95_ms": 2.59748,
+          "fg_span_p99_ms": 2.75578,
+          "fg_event_p50_ms": 2.4692,
+          "fg_event_p95_ms": 2.60488,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": -0.258,
+          "paired_saving_p50_us": -6.1,
+          "paired_win_pct": 44.0,
+          "unpaired_p50_reduction_pct": -1.862,
+          "bg_eff_gbps": 62.903,
+          "bg_eff_gbps_solo": 62.952,
+          "bg_eff_gbps_trial_p50": 62.901,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "BOTH_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 1.6547,
+          "fg_span_p95_ms": 1.6548,
+          "fg_span_p99_ms": 1.6564,
+          "fg_event_p50_ms": 1.6604,
+          "fg_event_p95_ms": 1.66168,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 31.577,
+          "paired_saving_p50_us": 763.1,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 31.528,
+          "bg_eff_gbps": 70.767,
+          "bg_eff_gbps_solo": 70.801,
+          "bg_eff_gbps_trial_p50": 70.785,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        }
+      },
+      "interaction": {
+        "formula": "BOTH_CS - LOAD_CS - STORE_CS + DEFAULT",
+        "paired_n": 25,
+        "delta_int_p50_ms": -0.0065,
+        "delta_int_p50_us": -6.5,
+        "delta_int_p05_us": -169.64,
+        "delta_int_p95_us": 139.06,
+        "delta_int_pct_of_default": -0.275,
+        "regime": "near_additive"
+      },
+      "carryover_by_prev_config": {
+        "LOAD_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 1.6542
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 2,
+            "fg_span_p50_ms": 1.65385
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6548
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 1.65385
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 1.6547
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6548
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 1.6547
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6545
+          }
+        },
+        "BOTH_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6548
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 1,
+            "fg_span_p50_ms": 1.6547
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6548
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 1.6544
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 1.6543
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6547
+          },
+          "FG_PLUS_BG_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6545
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 1.6548
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6548
+          }
+        }
+      }
+    },
+    {
+      "run_id": "wp100_demo_s42",
+      "csv_file": "wp100_demo_s42.csv",
+      "meta_file": "wp100_demo_s42.meta.json",
+      "family": "write_pressure",
+      "bg_gbps_source_column": "bg_eff_logical_rw_gbps",
+      "total_rows": 225,
+      "valid_rows": 225,
+      "rejected_rows": 0,
+      "metadata": {
+        "gpu_name": "Tesla T4",
+        "compute_capability": "7.5",
+        "sm_count": 40,
+        "l2_cache_bytes": 4194304,
+        "cuda_runtime_version": 13000,
+        "cuda_driver_version": 13000,
+        "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+        "source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+        "rounds": 25,
+        "warmup": 10,
+        "seed": 42,
+        "fg_kb": 2048,
+        "fg_passes": 64,
+        "fg_blocks": 16,
+        "bg_mb": 64,
+        "bg_passes": 32,
+        "bg_blocks": 24,
+        "threads": 256,
+        "write_percent": 100,
+        "bg_logical_read_bytes_per_trial": 2147483648,
+        "bg_logical_bulk_write_bytes_per_trial": 2147483648,
+        "bg_checksum_store_bytes_per_trial": 24576,
+        "partial_overlap_threshold_pct": 95,
+        "rejected_trials": 0,
+        "csv_path": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014/wp100_demo_s42.csv"
+      },
+      "fg_solo": {
+        "n": 25,
+        "fg_span_p50_ms": 1.676,
+        "fg_span_p95_ms": 1.6773,
+        "fg_span_p99_ms": 1.67814,
+        "fg_event_p50_ms": 1.6825,
+        "fg_event_p95_ms": 1.68754
+      },
+      "policies": {
+        "DEFAULT": {
+          "n": 25,
+          "fg_span_p50_ms": 4.1327,
+          "fg_span_p95_ms": 4.15708,
+          "fg_span_p99_ms": 4.1575,
+          "fg_event_p50_ms": 4.1411,
+          "fg_event_p95_ms": 4.16116,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.0,
+          "paired_saving_p50_us": 0.0,
+          "paired_win_pct": 0.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 96.461,
+          "bg_eff_gbps_solo": 96.692,
+          "bg_eff_gbps_trial_p50": 96.466,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "LOAD_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 3.3962,
+          "fg_span_p95_ms": 4.15702,
+          "fg_span_p99_ms": 4.16435,
+          "fg_event_p50_ms": 3.4017,
+          "fg_event_p95_ms": 4.16278,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 17.72,
+          "paired_saving_p50_us": 731.4,
+          "paired_win_pct": 88.0,
+          "unpaired_p50_reduction_pct": 17.821,
+          "bg_eff_gbps": 103.877,
+          "bg_eff_gbps_solo": 103.978,
+          "bg_eff_gbps_trial_p50": 103.89,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "STORE_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 4.1355,
+          "fg_span_p95_ms": 4.1616,
+          "fg_span_p99_ms": 4.1652,
+          "fg_event_p50_ms": 4.1411,
+          "fg_event_p95_ms": 4.16992,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": -0.065,
+          "paired_saving_p50_us": -2.7,
+          "paired_win_pct": 40.0,
+          "unpaired_p50_reduction_pct": -0.068,
+          "bg_eff_gbps": 96.437,
+          "bg_eff_gbps_solo": 96.635,
+          "bg_eff_gbps_trial_p50": 96.43,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "BOTH_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 2.6572,
+          "fg_span_p95_ms": 2.6871,
+          "fg_span_p99_ms": 2.71048,
+          "fg_event_p50_ms": 2.6629,
+          "fg_event_p95_ms": 2.69126,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 35.838,
+          "paired_saving_p50_us": 1479.3,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 35.703,
+          "bg_eff_gbps": 104.176,
+          "bg_eff_gbps_solo": 103.924,
+          "bg_eff_gbps_trial_p50": 104.165,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        }
+      },
+      "interaction": {
+        "formula": "BOTH_CS - LOAD_CS - STORE_CS + DEFAULT",
+        "paired_n": 25,
+        "delta_int_p50_ms": -0.777,
+        "delta_int_p50_us": -777.0,
+        "delta_int_p05_us": -1477.3,
+        "delta_int_p95_us": -284.16,
+        "delta_int_pct_of_default": -18.873,
+        "regime": "super_additive"
+      },
+      "carryover_by_prev_config": {
+        "LOAD_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 3.943
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 2,
+            "fg_span_p50_ms": 4.0685
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 4.1604
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 3.27105
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 3.2593
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 3.9977
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 3.1286
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 3.8097
+          }
+        },
+        "BOTH_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 2.6294
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 1,
+            "fg_span_p50_ms": 2.6559
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 2.6542
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 2.6665
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 2.6242
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 2.672
+          },
+          "FG_PLUS_BG_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 2.6541
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 2.66085
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 2.6626
+          }
+        }
+      }
+    },
+    {
+      "run_id": "wp25_demo_s42",
+      "csv_file": "wp25_demo_s42.csv",
+      "meta_file": "wp25_demo_s42.meta.json",
+      "family": "write_pressure",
+      "bg_gbps_source_column": "bg_eff_logical_rw_gbps",
+      "total_rows": 225,
+      "valid_rows": 225,
+      "rejected_rows": 0,
+      "metadata": {
+        "gpu_name": "Tesla T4",
+        "compute_capability": "7.5",
+        "sm_count": 40,
+        "l2_cache_bytes": 4194304,
+        "cuda_runtime_version": 13000,
+        "cuda_driver_version": 13000,
+        "nvcc_version": "Cuda compilation tools, release 13.0, V13.0.88",
+        "source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+        "rounds": 25,
+        "warmup": 10,
+        "seed": 42,
+        "fg_kb": 2048,
+        "fg_passes": 64,
+        "fg_blocks": 16,
+        "bg_mb": 64,
+        "bg_passes": 32,
+        "bg_blocks": 24,
+        "threads": 256,
+        "write_percent": 25,
+        "bg_logical_read_bytes_per_trial": 2147483648,
+        "bg_logical_bulk_write_bytes_per_trial": 536870912,
+        "bg_checksum_store_bytes_per_trial": 24576,
+        "partial_overlap_threshold_pct": 95,
+        "rejected_trials": 0,
+        "csv_path": "/content/drive/MyDrive/CacheQoS_Runs/20261224_072014/wp25_demo_s42.csv"
+      },
+      "fg_solo": {
+        "n": 25,
+        "fg_span_p50_ms": 1.6691,
+        "fg_span_p95_ms": 1.67024,
+        "fg_span_p99_ms": 1.67055,
+        "fg_event_p50_ms": 1.6753,
+        "fg_event_p95_ms": 1.6777
+      },
+      "policies": {
+        "DEFAULT": {
+          "n": 25,
+          "fg_span_p50_ms": 3.6213,
+          "fg_span_p95_ms": 3.64782,
+          "fg_span_p99_ms": 3.65007,
+          "fg_event_p50_ms": 3.627,
+          "fg_event_p95_ms": 3.6532,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.0,
+          "paired_saving_p50_us": 0.0,
+          "paired_win_pct": 0.0,
+          "unpaired_p50_reduction_pct": 0.0,
+          "bg_eff_gbps": 68.157,
+          "bg_eff_gbps_solo": 68.341,
+          "bg_eff_gbps_trial_p50": 68.153,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "LOAD_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 1.9333,
+          "fg_span_p95_ms": 1.98268,
+          "fg_span_p99_ms": 2.0453,
+          "fg_event_p50_ms": 1.9393,
+          "fg_event_p95_ms": 1.99044,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 46.552,
+          "paired_saving_p50_us": 1685.6,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 46.613,
+          "bg_eff_gbps": 73.742,
+          "bg_eff_gbps_solo": 73.777,
+          "bg_eff_gbps_trial_p50": 73.752,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "STORE_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 3.6022,
+          "fg_span_p95_ms": 3.64114,
+          "fg_span_p99_ms": 3.64929,
+          "fg_event_p50_ms": 3.6081,
+          "fg_event_p95_ms": 3.6562,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 0.357,
+          "paired_saving_p50_us": 12.9,
+          "paired_win_pct": 56.0,
+          "unpaired_p50_reduction_pct": 0.527,
+          "bg_eff_gbps": 68.17,
+          "bg_eff_gbps_solo": 68.35,
+          "bg_eff_gbps_trial_p50": 68.166,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        },
+        "BOTH_CS": {
+          "n": 25,
+          "fg_span_p50_ms": 1.6487,
+          "fg_span_p95_ms": 1.66508,
+          "fg_span_p99_ms": 1.66624,
+          "fg_event_p50_ms": 1.6545,
+          "fg_event_p95_ms": 1.67114,
+          "paired_n": 25,
+          "paired_reduction_p50_pct": 54.53,
+          "paired_saving_p50_us": 1974.6,
+          "paired_win_pct": 100.0,
+          "unpaired_p50_reduction_pct": 54.472,
+          "bg_eff_gbps": 73.792,
+          "bg_eff_gbps_solo": 74.494,
+          "bg_eff_gbps_trial_p50": 73.788,
+          "overlap_min_pct": 100.0,
+          "overlap_p50_pct": 100.0,
+          "partial_overlap_trial_pct": 0.0,
+          "shared_sm_trial_pct": 0.0,
+          "headstart_us_min": null,
+          "headstart_us_p50": null,
+          "headstart_us_max": null
+        }
+      },
+      "interaction": {
+        "formula": "BOTH_CS - LOAD_CS - STORE_CS + DEFAULT",
+        "paired_n": 25,
+        "delta_int_p50_ms": -0.2591,
+        "delta_int_p50_us": -259.1,
+        "delta_int_p05_us": -383.78,
+        "delta_int_p95_us": -184.74,
+        "delta_int_pct_of_default": -7.224,
+        "regime": "super_additive"
+      },
+      "carryover_by_prev_config": {
+        "LOAD_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 1.8944
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 2,
+            "fg_span_p50_ms": 1.93565
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.962
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 1.99985
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 1.93105
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 1.9456
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 5,
+            "fg_span_p50_ms": 1.9128
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 1.913
+          }
+        },
+        "BOTH_CS": {
+          "BG_SOLO_BOTH_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6451
+          },
+          "BG_SOLO_DEFAULT": {
+            "n": 1,
+            "fg_span_p50_ms": 1.65
+          },
+          "BG_SOLO_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6631
+          },
+          "BG_SOLO_STORE_CS": {
+            "n": 6,
+            "fg_span_p50_ms": 1.6468
+          },
+          "FG_PLUS_BG_BOTH_CS": {
+            "n": 1,
+            "fg_span_p50_ms": 1.6463
+          },
+          "FG_PLUS_BG_DEFAULT": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6508
+          },
+          "FG_PLUS_BG_LOAD_CS": {
+            "n": 3,
+            "fg_span_p50_ms": 1.665
+          },
+          "FG_PLUS_BG_STORE_CS": {
+            "n": 2,
+            "fg_span_p50_ms": 1.648
+          },
+          "FG_SOLO": {
+            "n": 3,
+            "fg_span_p50_ms": 1.6495
+          }
+        }
+      }
+    }
+  ]
+}

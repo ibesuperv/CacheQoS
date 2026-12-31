@@ -1,0 +1,54 @@
+{
+  "id": "02_problem",
+  "duration_sec": 44.64,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 3.0389424,
+      "end_sec": 3.1389424,
+      "text": "\u0c92\u0c82\u0ca6\u0cc1 simple kitchen example think \u0cae\u0cbe\u0ca1\u0cbf."
+    },
+    {
+      "start_sec": 3.0889424,
+      "duration_sec": 4.7956732,
+      "end_sec": 7.8846156,
+      "text": "\u0ca8\u0cae\u0ccd\u0cae Tesla T4 \u0c85\u0cb2\u0ccd\u0cb2\u0cbf 40 chefs \u0c87\u0ca6\u0ccd\u0ca6\u0cbe\u0cb0\u0cc6 \u2014 \u0c85\u0cb5\u0cb0\u0cc7 40 \u0c8e\u0cb8\u0ccd \u0c8e\u0c82 \u0c97\u0cb3\u0cc1!"
+    },
+    {
+      "start_sec": 7.8846156,
+      "duration_sec": 4.939904,
+      "end_sec": 12.8245196,
+      "text": "\u0cae\u0ca7\u0ccd\u0caf\u0ca6\u0cb2\u0ccd\u0cb2\u0cbf \u0c92\u0c82\u0ca6\u0cc7 \u0c9a\u0cbf\u0c95\u0ccd\u0c95 4 megabyte countertop \u0c87\u0ca6\u0cc6 \u2014 \u0c85\u0ca6\u0cc7 shared \u0c8e\u0cb2\u0ccd \u0c9f\u0cc1 \u0c95\u0ccd\u0caf\u0cbe\u0cb6\u0ccd."
+    },
+    {
+      "start_sec": 12.8245197,
+      "duration_sec": 8.4615387,
+      "end_sec": 21.2860584,
+      "text": "Team A urgent job, \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 \u0c8e\u0cab\u0ccd \u0c9c\u0cbf, 16 \u0c8e\u0cb8\u0ccd \u0c8e\u0c82 \u0c97\u0cb3\u0cc1 use \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6, Team B heavy bulk job, \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 \u0cac\u0cbf \u0c9c\u0cbf, 24 \u0c8e\u0cb8\u0ccd \u0c8e\u0c82 \u0c97\u0cb3\u0cc1 use \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6."
+    },
+    {
+      "start_sec": 21.2860584,
+      "duration_sec": 3.8822116,
+      "end_sec": 25.16827,
+      "text": "\u0c8e\u0cb0\u0ca1\u0cc1 separate \u0c95\u0cc2\u0ca1\u0cbe streams, zero shared \u0c8e\u0cb8\u0ccd \u0c8e\u0c82 \u0c97\u0cb3\u0cc1!"
+    },
+    {
+      "start_sec": 25.1682701,
+      "duration_sec": 9.8677888,
+      "end_sec": 35.0360589,
+      "text": "\u0c86\u0ca6\u0ccd\u0cb0\u0cc6 Team B 64 megabyte fresh data \u0ca8 \u0c86 \u0c9a\u0cbf\u0c95\u0ccd\u0c95 4 megabyte \u0c8e\u0cb2\u0ccd \u0c9f\u0cc1 \u0c97\u0cc6 dump \u0cae\u0cbe\u0ca1\u0ccd\u0ca4\u0cbe \u0c87\u0cb0\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6, Team A \u0ca6\u0cc1 2 megabyte tools slow GDDR6 memory \u0c97\u0cc6 kick out \u0c86\u0c97\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6."
+    },
+    {
+      "start_sec": 35.0360589,
+      "duration_sec": 1.4182692,
+      "end_sec": 36.4543281,
+      "text": "Result?"
+    },
+    {
+      "start_sec": 36.4543282,
+      "duration_sec": 8.1370195,
+      "end_sec": 44.5913477,
+      "text": "\u0c8e\u0cab\u0ccd \u0c9c\u0cbf 1.68 milliseconds \u0c87\u0c82\u0ca6 4.13 milliseconds \u0c97\u0cc6 \u0cb9\u0ccb\u0c97\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6 \u2014 \u0cb8\u0cc1\u0cae\u0cbe\u0cb0\u0cc1 two and a half times slow!"
+    }
+  ]
+}

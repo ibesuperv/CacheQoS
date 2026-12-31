@@ -1,0 +1,54 @@
+{
+  "id": "14_colab_walkthrough",
+  "duration_sec": 46.344,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 2.9908654,
+      "end_sec": 3.0908654,
+      "text": "\u0ca8\u0cc0\u0cb5\u0cc7 Google Colab \u0c85\u0cb2\u0ccd\u0cb2\u0cbf run \u0cae\u0cbe\u0ca1\u0cac\u0cc7\u0c95\u0cbe?"
+    },
+    {
+      "start_sec": 3.0408654,
+      "duration_sec": 2.6682693,
+      "end_sec": 5.7091347,
+      "text": "Zip upload \u0cae\u0cbe\u0ca1\u0ccb tension \u0c87\u0cb2\u0ccd\u0cb2!"
+    },
+    {
+      "start_sec": 5.7091348,
+      "duration_sec": 7.4158656,
+      "end_sec": 13.1250004,
+      "text": "Just Cache QoS Fresh Run notebook upload \u0cae\u0cbe\u0ca1\u0cbf, Runtime \u0c87\u0c82\u0ca6 Tesla T4 \u0c9c\u0cbf \u0caa\u0cbf \u0caf\u0cc1 select \u0cae\u0cbe\u0ca1\u0cbf, Run all click \u0cae\u0cbe\u0ca1\u0cbf."
+    },
+    {
+      "start_sec": 13.1250004,
+      "duration_sec": 4.4591347,
+      "end_sec": 17.5841351,
+      "text": "Cell 1 Google Drive mount \u0cae\u0cbe\u0ca1\u0cbf nvidia S M I check \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6."
+    },
+    {
+      "start_sec": 17.5841352,
+      "duration_sec": 7.6322118,
+      "end_sec": 25.216347,
+      "text": "Cell 2 embedded 4 \u0c95\u0cc2\u0ca1\u0cbe files \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 analyze and export python script write \u0cae\u0cbe\u0ca1\u0cbf \u0cb6\u0cbe two fifty six verify \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6."
+    },
+    {
+      "start_sec": 25.216347,
+      "duration_sec": 5.3125001,
+      "end_sec": 30.5288471,
+      "text": "Cell 3 \u0c8e\u0cb8\u0ccd \u0c8e\u0c82 seventy five compile \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0c95\u0ccd\u0caf\u0cc2 \u0c86\u0cac\u0ccd\u0c9c\u0cc6\u0c95\u0ccd\u0c9f\u0ccd \u0ca1\u0c82\u0caa\u0ccd \u0ca1\u0cbe\u0c9f\u0ccd \u0c87 \u0c8e\u0cab\u0ccd check \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6."
+    },
+    {
+      "start_sec": 30.5288472,
+      "duration_sec": 6.2740386,
+      "end_sec": 36.8028858,
+      "text": "Cell 4 toggle: FAST DEMO, around 68 seconds, \u0c85\u0ca5\u0cb5\u0cbe FULL CONFIRM, 22 runs."
+    },
+    {
+      "start_sec": 36.8028859,
+      "duration_sec": 9.4951926,
+      "end_sec": 46.2980785,
+      "text": "Cell 5 dashboard data \u0c9c\u0cc6 \u0cb8\u0ca8\u0ccd export \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6, Cell 6 sanity plots \u0ca4\u0ccb\u0cb0\u0cbf\u0cb8\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6 \u2014 right side \u0ca8\u0ccb\u0ca1\u0cbf, \u0ca8\u0cae\u0ccd\u0cae December 19 verified live T4 run screenshot!"
+    }
+  ]
+}

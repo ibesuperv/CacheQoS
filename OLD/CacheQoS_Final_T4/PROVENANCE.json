@@ -1,0 +1,193 @@
+{
+  "notes": [
+    "research_wp_confirm_NGUzUk.zip was not present on disk; explicitly replaced with /content/research_wp_confirm_03V3rB.zip."
+  ],
+  "input_archives": [
+    {
+      "family": "01_stage4_synthetic",
+      "source_path": "/content/CacheQoS_Stage5_Package.zip",
+      "bytes": 1467665,
+      "sha256": "4777b5681f3a7f346b399d4ac41d2d91c0a477f4b01dafa4229c5b4468f1b13f",
+      "member_count": 29
+    },
+    {
+      "family": "02_write_pressure",
+      "source_path": "/content/research_wp_confirm_03V3rB.zip",
+      "bytes": 477274,
+      "sha256": "b44069f2e834ebc825b984d6f3b85f12fcd57da6bfed7331ae69fe22cfc53392",
+      "member_count": 24
+    },
+    {
+      "family": "03_embedding_bag",
+      "source_path": "/content/runs/emb_confirm_wagZ2G.zip",
+      "bytes": 499475,
+      "sha256": "a8c95af0b51a81675f65332be3f68fd2630afdc6a7ebfd5e8599879d0b9b2e74",
+      "member_count": 18
+    },
+    {
+      "family": "04_embedding_headstart",
+      "source_path": "/content/runs/headstart_confirm_acqD1q.zip",
+      "bytes": 512606,
+      "sha256": "441e0cfe2284087c8f5de3e7de88d42c992cc4bb58ced85c3820748b386e99cd",
+      "member_count": 18
+    }
+  ],
+  "source_files": {
+    "stage4_experiments.cu": {
+      "bytes": 29235,
+      "sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc"
+    },
+    "research_write_pressure.cu": {
+      "bytes": 34388,
+      "sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e"
+    },
+    "research_embedding_bag.cu": {
+      "bytes": 38642,
+      "sha256": "cefb367bcd2de6a792c35bd2f9b296cdb9c2e54e070e9156fc1dead8be3d8a0a"
+    },
+    "research_embedding_headstart.cu": {
+      "bytes": 41041,
+      "sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554"
+    }
+  },
+  "source_hash_checks": [
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_bg_reuse_1mb_512p_seed42.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_fgsweep_2048k_seed42.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_fgsweep_4096k_seed42.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_fgsweep_512k_seed42.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_fgsweep_8192k_seed42.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_main_seed123.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_main_seed2026.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_main_seed42.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "01_stage4_synthetic",
+      "meta_rel": "evidence/01_stage4_synthetic/stage4_smoke.meta.json",
+      "recorded_source_sha256": "d893bc17bc1aaac99f254eb7fdcf5ecccdadb9d924af6053935100596b594bdc",
+      "status": "MATCH (stage4_experiments.cu)"
+    },
+    {
+      "family": "02_write_pressure",
+      "meta_rel": "evidence/02_write_pressure/wp0_seed123.meta.json",
+      "recorded_source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+      "status": "MATCH (research_write_pressure.cu)"
+    },
+    {
+      "family": "02_write_pressure",
+      "meta_rel": "evidence/02_write_pressure/wp0_seed42.meta.json",
+      "recorded_source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+      "status": "MATCH (research_write_pressure.cu)"
+    },
+    {
+      "family": "02_write_pressure",
+      "meta_rel": "evidence/02_write_pressure/wp100_seed123.meta.json",
+      "recorded_source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+      "status": "MATCH (research_write_pressure.cu)"
+    },
+    {
+      "family": "02_write_pressure",
+      "meta_rel": "evidence/02_write_pressure/wp100_seed42.meta.json",
+      "recorded_source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+      "status": "MATCH (research_write_pressure.cu)"
+    },
+    {
+      "family": "02_write_pressure",
+      "meta_rel": "evidence/02_write_pressure/wp25_seed123.meta.json",
+      "recorded_source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+      "status": "MATCH (research_write_pressure.cu)"
+    },
+    {
+      "family": "02_write_pressure",
+      "meta_rel": "evidence/02_write_pressure/wp25_seed42.meta.json",
+      "recorded_source_sha256": "ac2c752d9fc7c038c61f230f93bf9db0f734c740bf67abc4d36ed32fa493105e",
+      "status": "MATCH (research_write_pressure.cu)"
+    },
+    {
+      "family": "03_embedding_bag",
+      "meta_rel": "evidence/03_embedding_bag/emb_d1337_s123.meta.json",
+      "recorded_source_sha256": "cefb367bcd2de6a792c35bd2f9b296cdb9c2e54e070e9156fc1dead8be3d8a0a",
+      "status": "MATCH (research_embedding_bag.cu)"
+    },
+    {
+      "family": "03_embedding_bag",
+      "meta_rel": "evidence/03_embedding_bag/emb_d1337_s42.meta.json",
+      "recorded_source_sha256": "cefb367bcd2de6a792c35bd2f9b296cdb9c2e54e070e9156fc1dead8be3d8a0a",
+      "status": "MATCH (research_embedding_bag.cu)"
+    },
+    {
+      "family": "03_embedding_bag",
+      "meta_rel": "evidence/03_embedding_bag/emb_d2027_s123.meta.json",
+      "recorded_source_sha256": "cefb367bcd2de6a792c35bd2f9b296cdb9c2e54e070e9156fc1dead8be3d8a0a",
+      "status": "MATCH (research_embedding_bag.cu)"
+    },
+    {
+      "family": "03_embedding_bag",
+      "meta_rel": "evidence/03_embedding_bag/emb_d2027_s42.meta.json",
+      "recorded_source_sha256": "cefb367bcd2de6a792c35bd2f9b296cdb9c2e54e070e9156fc1dead8be3d8a0a",
+      "status": "MATCH (research_embedding_bag.cu)"
+    },
+    {
+      "family": "04_embedding_headstart",
+      "meta_rel": "evidence/04_embedding_headstart/hs_d0_s123.meta.json",
+      "recorded_source_sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554",
+      "status": "MATCH (research_embedding_headstart.cu)"
+    },
+    {
+      "family": "04_embedding_headstart",
+      "meta_rel": "evidence/04_embedding_headstart/hs_d0_s42.meta.json",
+      "recorded_source_sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554",
+      "status": "MATCH (research_embedding_headstart.cu)"
+    },
+    {
+      "family": "04_embedding_headstart",
+      "meta_rel": "evidence/04_embedding_headstart/hs_d1000_s123.meta.json",
+      "recorded_source_sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554",
+      "status": "MATCH (research_embedding_headstart.cu)"
+    },
+    {
+      "family": "04_embedding_headstart",
+      "meta_rel": "evidence/04_embedding_headstart/hs_d1000_s42.meta.json",
+      "recorded_source_sha256": "8da623c1f745b4188954fa99b6ee2c2b316c80c9f29b749b88404241901ff554",
+      "status": "MATCH (research_embedding_headstart.cu)"
+    }
+  ]
+}

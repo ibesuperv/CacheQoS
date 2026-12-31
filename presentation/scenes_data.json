@@ -1,0 +1,151 @@
+{
+  "title": "CacheQoS: Complete Team Walkthrough & Demo",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+2%",
+  "scenes": [
+    {
+      "id": "01_intro",
+      "chapter": "Introduction & Big Picture",
+      "title": "CacheQoS: Taming GPU L2 Interference",
+      "subtitle": "A beginner-friendly walkthrough — from 'what is .cs?' to Colab & CacheQoS Studio",
+      "kicker": "PART 1 · OVERVIEW",
+      "narration_display": "Hey team! This video is a complete, from-scratch walkthrough of our CacheQoS project — no prior GPU or CUDA knowledge required. We'll explain why two programs sharing one graphics card secretly slow each other down, what PTX streaming hints like .cs actually mean, how we wrote and verified the code on real NVIDIA Tesla T4 silicon, what our 51,300 measurements revealed, where the trick breaks, and exactly how you can run the whole thing yourself on Google Colab and explore it in our interactive CacheQoS Studio web app.",
+      "narration_tts": "Hey team! This video is a complete, from-scratch walkthrough of our Cache QoS project — no prior GPU or CUDA knowledge required. We'll explain why two programs sharing one graphics card secretly slow each other down, what PTX streaming hints like dot C S actually mean, how we wrote and verified the code on real NVIDIA Tesla T4 silicon, what our 51 thousand 300 measurements revealed, where the trick breaks, and exactly how you can run the whole thing yourself on Google Colab and explore it in our interactive Cache QoS Studio web app."
+    },
+    {
+      "id": "02_problem",
+      "chapter": "The Problem: Shared L2 Contention",
+      "title": "Why Two Separate Streams Still Fight",
+      "subtitle": "Different SMs, zero overlap in compute — yet Foreground slows down 2.4×–2.5×",
+      "kicker": "PART 1 · THE PROBLEM",
+      "narration_display": "Imagine a kitchen with 40 chefs — those are the Tesla T4's 40 Streaming Multiprocessors, or SMs — and just one tiny 4-megabyte countertop in the middle: the shared L2 cache. Now suppose Chef Team A runs an urgent, latency-sensitive job called Foreground using 16 chefs, while Team B runs a giant bulk warehouse job called Background using 24 chefs. Even though they run on two separate CUDA streams with zero shared SMs, Team B keeps dumping 64 megabytes of fresh ingredients onto that tiny 4-megabyte countertop, knocking Team A's 2-megabyte tools onto the floor in slow GDDR6 memory. The result? Foreground balloons from 1.68 milliseconds to over 4.13 milliseconds — nearly two-and-a-half times slower!",
+      "narration_tts": "Imagine a kitchen with 40 chefs — those are the Tesla T4's 40 Streaming Multiprocessors, or SMs — and just one tiny 4-megabyte countertop in the middle: the shared L2 cache. Now suppose Chef Team A runs an urgent, latency-sensitive job called Foreground using 16 chefs, while Team B runs a giant bulk warehouse job called Background using 24 chefs. Even though they run on two separate CUDA streams with zero shared SMs, Team B keeps dumping 64 megabytes of fresh ingredients onto that tiny 4-megabyte countertop, knocking Team A's 2-megabyte tools onto the floor in slow GDDR6 memory. The result? Foreground balloons from 1.68 milliseconds to over 4.13 milliseconds — nearly two-and-a-half times slower!"
+    },
+    {
+      "id": "03_t4_hardware",
+      "chapter": "Hardware Context: Tesla T4 (sm_75)",
+      "title": "Why We Can't Just Partition the Cache",
+      "subtitle": "No MIG, no persistingL2CacheMaxSize on Turing Tesla T4 — so we test software hints",
+      "kicker": "PART 1 · HARDWARE",
+      "narration_display": "Newer data-center GPUs like Ampere and Hopper have hardware features — Multi-Instance GPU, or MIG, and cudaAccessPolicyWindow — that let you physically carve up or pin part of the L2 cache. The commodity NVIDIA Tesla T4 we get on Google Colab is Turing architecture, sm_75, with 40 SMs, 4,096 kilobytes of unified L2 cache, and 15 gigabytes of GDDR6 memory. It reports persistingL2CacheMaxSize equals zero — so there is no hardware L2 partitioning. That's the core question of CacheQoS: can a pure software instruction hint inside the Background kernel protect the Foreground kernel on real T4 silicon?",
+      "narration_tts": "Newer data-center GPUs like Ampere and Hopper have hardware features — Multi-Instance GPU, or MIG, and cuda Access Policy Window — that let you physically carve up or pin part of the L2 cache. The commodity NVIDIA Tesla T4 we get on Google Colab is Turing architecture, S M 75, with 40 SMs, 4,096 kilobytes of unified L2 cache, and 15 gigabytes of GDDR6 memory. It reports persisting L2 Cache Max Size equals zero — so there is no hardware L2 partitioning. That's the core question of Cache QoS: can a pure software instruction hint inside the Background kernel protect the Foreground kernel on real T4 silicon?"
+    },
+    {
+      "id": "04_what_is_cs",
+      "chapter": "What Is .cs? (PTX Cache Hints)",
+      "title": "What Do .ca, .wb, .cg, and .cs Actually Mean?",
+      "subtitle": "From CUDA C++ to PTX virtual assembly to real Turing SASS machine instructions",
+      "kicker": "PART 2 · EXPLAINING .CS",
+      "narration_display": "Here's the secret sauce, explained simply. When you compile CUDA C++, nvcc translates your code into PTX — NVIDIA's portable virtual assembly — and then into SASS, the actual machine code that runs on the GPU. In PTX, every global memory load or store accepts a tiny cache-operator tag. Default loads use .ca, meaning cache at all levels. Default stores use .wb, meaning write-back with normal priority. Our Foreground kernel uses .cg on its loads, bypassing private SM-level L1 so we isolate shared L2 behavior. And .cs stands for cache streaming: it politely tells the GPU, 'I probably won't reuse this data — mark it evict-first so you can kick it out early.' Crucial caveat: .cs is strictly a hint, NOT a guaranteed bypass and NOT hard cache isolation!",
+      "narration_tts": "Here's the secret sauce, explained simply. When you compile CUDA C++, N-V-C-C translates your code into PTX — NVIDIA's portable virtual assembly — and then into SASS, the actual machine code that runs on the GPU. In PTX, every global memory load or store accepts a tiny cache-operator tag. Default loads use dot C A, meaning cache at all levels. Default stores use dot W B, meaning write-back with normal priority. Our Foreground kernel uses dot C G on its loads, bypassing private SM-level L1 so we isolate shared L2 behavior. And dot C S stands for cache streaming: it politely tells the GPU, I probably won't reuse this data — mark it evict-first so you can kick it out early. Crucial caveat: dot C S is strictly a hint, NOT a guaranteed bypass and NOT hard cache isolation!"
+    },
+    {
+      "id": "05_implementation",
+      "chapter": "How It's Implemented (2×2 Inline PTX)",
+      "title": "Two Templates, Four Policies, Identical Work",
+      "subtitle": "Toggle load and store .cs hints independently with C++ if constexpr inline PTX",
+      "kicker": "PART 2 · IMPLEMENTATION",
+      "narration_display": "Look how clean the actual CUDA implementation in stage4_experiments.cu is. We wrote two tiny template helpers using inline PTX assembly and C++ if constexpr: bg_load_u32 switches between ld.global.cs.u32 and ld.global.ca.u32, and bg_store_u32 switches between st.global.cs.u32 and st.global.wb.u32. That gives us a full 2-by-2 factorial experiment with identical loops, identical launch geometry, and identical arithmetic: DEFAULT uses .ca and .wb; LOAD_CS puts .cs only on loads; STORE_CS puts .cs only on stores; and BOTH_CS puts .cs on both. One important accuracy detail from our code audit: bg_stream_kernel reads from d_bg_in and writes to a separate d_bg_out buffer — so it is a 128-megabyte copy-plus-add stream, not an in-place read-modify-write.",
+      "narration_tts": "Look how clean the actual CUDA implementation in stage4 experiments dot C U is. We wrote two tiny template helpers using inline PTX assembly and C++ if constexpr: bg load u32 switches between L D global dot C S dot u32 and L D global dot C A dot u32, and bg store u32 switches between S T global dot C S dot u32 and S T global dot W B dot u32. That gives us a full 2-by-2 factorial experiment with identical loops, identical launch geometry, and identical arithmetic: DEFAULT uses dot C A and dot W B; LOAD C S puts dot C S only on loads; STORE C S puts dot C S only on stores; and BOTH C S puts dot C S on both. One important accuracy detail from our code audit: bg stream kernel reads from d bg in and writes to a separate d bg out buffer — so it is a 128-megabyte copy-plus-add stream, not an in-place read-modify-write."
+    },
+    {
+      "id": "06_isa_proof",
+      "chapter": "PTX → SASS Disassembly Proof",
+      "title": "Proof the GPU Actually Honored Our Hints",
+      "subtitle": "cuobjdump --dump-sass confirms .cs lowers to Turing evict-first .EF instructions",
+      "kicker": "PART 2 · ISA PROOF",
+      "narration_display": "Never trust a compiler hint without checking the final machine code! We ran cuobjdump --dump-sass on all four compiled sm_75 binaries. Here is the real output straight from stage4_experiments.sass. Under DEFAULT, loads and stores compile to LDG.E.STRONG.CTA and STG.E.STRONG.CTA — normal residency priority. Turn on .cs, and they lower directly to LDG.E.EF.SYS and STG.E.EF.SYS. That .EF flag literally means evict-first on Turing hardware. Meanwhile, our Foreground kernel's ld.global.cg.u32 compiles to LDG.E.STRONG.GPU, routing directly through L2. That's how we prove the compiler didn't silently optimize away our hints.",
+      "narration_tts": "Never trust a compiler hint without checking the final machine code! We ran cue-obj-dump dump-sass on all four compiled S M 75 binaries. Here is the real output straight from stage4 experiments dot sass. Under DEFAULT, loads and stores compile to L-D-G dot E dot STRONG dot C-T-A and S-T-G dot E dot STRONG dot C-T-A — normal residency priority. Turn on dot C S, and they lower directly to L-D-G dot E dot E-F dot sys and S-T-G dot E dot E-F dot sys. That E-F flag literally means evict-first on Turing hardware. Meanwhile, our Foreground kernel's L D global dot C G dot u32 compiles to L-D-G dot E dot STRONG dot G-P-U, routing directly through L2. That's how we prove the compiler didn't silently optimize away our hints."
+    },
+    {
+      "id": "07_methodology",
+      "chapter": "How We Built & Measured Rigorously",
+      "title": "Experimental Pipeline & Anti-Noise Engineering",
+      "subtitle": "4 binaries · exact CPU checks · randomized rounds · %globaltimer · SHA-256 frozen archive",
+      "kicker": "PART 3 · METHODOLOGY",
+      "narration_display": "Benchmarks lie if you're sloppy, so we engineered a six-stage pipeline across four standalone CUDA binaries: stage4_experiments, research_write_pressure, research_embedding_bag, and research_embedding_headstart. First, every binary checks every single output element against an exact CPU reference outside the timing loop — even using integer-scaled floats, int32 divided by 256, so FP32 Embedding-Bag matches bit-for-bit. Second, each round runs all 9 modes — FG_SOLO, four BG_SOLO baselines, and four concurrent policies — in a randomly shuffled order to cancel thermal drift. Third, instead of noisy CPU wall-clocks, every thread block stamps the hardware %globaltimer register at 1-nanosecond resolution plus its SM ID from %smid. Every single one of our 51,300 confirmation rows passed interval checks with zero rejects, and all 102 archive files pass SHA-256 verification.",
+      "narration_tts": "Benchmarks lie if you're sloppy, so we engineered a six-stage pipeline across four standalone CUDA binaries: stage4 experiments, research write pressure, research embedding bag, and research embedding headstart. First, every binary checks every single output element against an exact CPU reference outside the timing loop — even using integer-scaled floats, int32 divided by 256, so FP32 Embedding-Bag matches bit-for-bit. Second, each round runs all 9 modes — Foreground Solo, four Background Solo baselines, and four concurrent policies — in a randomly shuffled order to cancel thermal drift. Third, instead of noisy CPU wall-clocks, every thread block stamps the hardware globaltimer register at 1-nanosecond resolution plus its SM ID from smid. Every single one of our 51 thousand 300 confirmation rows passed interval checks with zero rejects, and all 102 archive files pass SHA-256 verification."
+    },
+    {
+      "id": "08_live_replay",
+      "chapter": "Live Animated Replay (150 Real Rounds)",
+      "title": "Watch 150 Real Rounds From stage4_main_seed42",
+      "subtitle": "Watch LOAD_CS spike to 4.15 ms while BOTH_CS stays locked at ~2.66 ms",
+      "kicker": "PART 4 · LIVE DATA REPLAY",
+      "narration_display": "Let's watch actual silicon data play out round by round! You are seeing 150 real paired rounds from stage4_main_seed42 on our Tesla T4. On the left, 16 cyan Foreground SMs and 24 amber Background SMs run simultaneously with zero shared SMs and 100 percent temporal overlap. On the right, look at those bars: FG_SOLO finishes in 1.68 milliseconds. DEFAULT and STORE_CS sit stuck at 4.13 milliseconds. Now keep your eyes on the cyan LOAD_CS bar — it constantly jumps between 3.3 milliseconds and red tail-spike alerts over 4.1 milliseconds! So even though its median drops, its 95th-percentile tail latency stays just as bad as DEFAULT. Meanwhile, the emerald BOTH_CS bar stays rock-steady around 2.66 milliseconds — cutting both median AND tail latency by about 35 percent!",
+      "narration_tts": "Let's watch actual silicon data play out round by round! You are seeing 150 real paired rounds from stage4 main seed 42 on our Tesla T4. On the left, 16 cyan Foreground SMs and 24 amber Background SMs run simultaneously with zero shared SMs and 100 percent temporal overlap. On the right, look at those bars: Foreground Solo finishes in 1.68 milliseconds. DEFAULT and STORE C S sit stuck at 4.13 milliseconds. Now keep your eyes on the cyan LOAD C S bar — it constantly jumps between 3.3 milliseconds and red tail-spike alerts over 4.1 milliseconds! So even though its median drops, its 95th-percentile tail latency stays just as bad as DEFAULT. Meanwhile, the emerald BOTH C S bar stays rock-steady around 2.66 milliseconds — cutting both median AND tail latency by about 35 percent!"
+    },
+    {
+      "id": "09_main_results",
+      "chapter": "Main Results: Super-Additive Synergy",
+      "title": "Why 1 + 0 Beats 2: The Super-Additive Surprise",
+      "subtitle": "3 seeds × 1,000 paired rounds: BOTH_CS cuts P50 & P95 by 35.0%–35.7% AND speeds up BG",
+      "kicker": "PART 4 · MAIN RESULTS",
+      "narration_display": "Here are the full 3-seed confirmation results — 1,000 paired rounds per seed on seeds 42, 123, and 2026. You might expect load hints and store hints to simply add up. Instead, look at the gap: STORE_CS alone is essentially zero — minus 0.03 to plus 0.01 percent. LOAD_CS alone lowers the median by 16.3 to 19.4 percent, yet leaves P95 glued near 4.15 to 4.21 milliseconds. Turn on BOTH_CS together, and BOTH median AND P95 plummet by 35.0 to 35.7 percent — down to 2.66 to 2.72 milliseconds! That gives a huge negative 2-by-2 interaction contrast, delta_int, of minus 713 to minus 795 microseconds. Even better, Background effective logical throughput rises from about 96 to 104 gigabytes per second — mostly because LOAD_CS already boosts solo streaming reads.",
+      "narration_tts": "Here are the full 3-seed confirmation results — 1,000 paired rounds per seed on seeds 42, 123, and 2026. You might expect load hints and store hints to simply add up. Instead, look at the gap: STORE C S alone is essentially zero — minus 0.03 to plus 0.01 percent. LOAD C S alone lowers the median by 16.3 to 19.4 percent, yet leaves P95 glued near 4.15 to 4.21 milliseconds. Turn on BOTH C S together, and BOTH median AND P95 plummet by 35.0 to 35.7 percent — down to 2.66 to 2.72 milliseconds! That gives a huge negative 2-by-2 interaction contrast, delta int, of minus 713 to minus 795 microseconds. Even better, Background effective logical throughput rises from about 96 to 104 gigabytes per second — mostly because LOAD C S already boosts solo streaming reads."
+    },
+    {
+      "id": "10_write_pressure",
+      "chapter": "Write-Pressure Negative Control",
+      "title": "0% / 25% / 100% Writes: Proving Stores Trigger Synergy",
+      "subtitle": "BG = 64 MiB × 32 passes (2 seeds × 100 rounds) — clean null control at 0% writes",
+      "kicker": "PART 4 · ABLATION",
+      "narration_display": "To verify that background writes actually cause this synergy, we built research_write_pressure.cu and ran 64 megabytes times 32 passes across 0 percent, 25 percent, and 100 percent bulk writes, using warp-uniform 128-byte aligned stores. Look at the 0 percent read-only negative control on the left: when there are no bulk stores, LOAD_CS and BOTH_CS land right on top of each other — delta_int is basically zero, plus 7 to plus 10 microseconds! No fake signal. At 25 percent writes, BOTH_CS slashes Foreground latency by 53.7 percent, bringing it all the way back to FG_SOLO at 1.685 milliseconds! And at 100 percent writes, BOTH_CS holds steady at 35 percent reduction while LOAD_CS swings wildly from 4 percent on seed 42 to 12 percent on seed 123.",
+      "narration_tts": "To verify that background writes actually cause this synergy, we built research write pressure dot C U and ran 64 megabytes times 32 passes across 0 percent, 25 percent, and 100 percent bulk writes, using warp-uniform 128-byte aligned stores. Look at the 0 percent read-only negative control on the left: when there are no bulk stores, LOAD C S and BOTH C S land right on top of each other — delta int is basically zero, plus 7 to plus 10 microseconds! No fake signal. At 25 percent writes, BOTH C S slashes Foreground latency by 53.7 percent, bringing it all the way back to Foreground Solo at 1.685 milliseconds! And at 100 percent writes, BOTH C S holds steady at 35 percent reduction while LOAD C S swings wildly from 4 percent on seed 42 to 12 percent on seed 123."
+    },
+    {
+      "id": "11_embedding_bag",
+      "chapter": "Real AI Workload: Embedding-Bag",
+      "title": "Does It Work on Real AI Lookups? Embedding-Bag",
+      "subtitle": "FP32 DLRM gather-accumulate (4,096×128 table, 1,024×64 bags) + Head-Start control",
+      "kicker": "PART 4 · AI WORKLOAD",
+      "narration_display": "Synthetic loops are great, but what about a real AI workload? We implemented an FP32 Embedding-Bag sum kernel modeled on recommendation models like DLRM: 1,024 bags of 64 random row lookups over a 2-megabyte table, plus 256 kilobytes of indices and 512 kilobytes of output. Each batch takes only about 72 microseconds solo, rising to 92 microseconds under 64-megabyte streaming contention. Across all four 200-round runs, BOTH_CS wins every time by 5.4 to 6.4 percent with strictly negative delta_int. Even cooler — look at the Head-Start control on the right: when we let Background run for 1 full millisecond before launching Foreground, both LOAD_CS and STORE_CS completely collapse to zero percent — yet BOTH_CS still delivers an 8.9 to 9.1 percent speedup!",
+      "narration_tts": "Synthetic loops are great, but what about a real AI workload? We implemented an FP32 Embedding-Bag sum kernel modeled on recommendation models like D-L-R-M: 1,024 bags of 64 random row lookups over a 2-megabyte table, plus 256 kilobytes of indices and 512 kilobytes of output. Each batch takes only about 72 microseconds solo, rising to 92 microseconds under 64-megabyte streaming contention. Across all four 200-round runs, BOTH C S wins every time by 5.4 to 6.4 percent with strictly negative delta int. Even cooler — look at the Head-Start control on the right: when we let Background run for 1 full millisecond before launching Foreground, both LOAD C S and STORE C S completely collapse to zero percent — yet BOTH C S still delivers an 8.9 to 9.1 percent speedup!"
+    },
+    {
+      "id": "12_boundaries",
+      "chapter": "Honest Limits: When .cs Breaks",
+      "title": "Where Streaming Hints Fail or Backfire",
+      "subtitle": "Exploratory single-seed probes: 4 MiB L2 boundary & reuse-heavy 1 MiB background",
+      "kicker": "PART 4 · LIMITATIONS",
+      "narration_display": "Good science tells you when a trick stops working. We ran two exploratory single-seed probes to map the failure boundaries. First, on the left, we swept Foreground working-set size from 512 kilobytes up to 8 megabytes. At 512 kilobytes it's neutral. At 2 megabytes — half of L2 — BOTH_CS peaks at plus 35 percent. But at 4 megabytes, equal to total T4 L2 capacity, Foreground starts self-evicting and .cs actually gets slightly worse by minus 1.2 to minus 1.3 percent! At 8 megabytes it's negligible and overlap drops to around 70 percent. Second, on the right, when Background reuses a tiny 1-megabyte buffer for 512 passes, LOAD_CS tanks Background throughput from 300.5 down to 240.6 gigabytes per second — almost 20 percent slower! While BOTH_CS spikes to 464.8 gigabytes per second logical, showing a sub-additive interaction.",
+      "narration_tts": "Good science tells you when a trick stops working. We ran two exploratory single-seed probes to map the failure boundaries. First, on the left, we swept Foreground working-set size from 512 kilobytes up to 8 megabytes. At 512 kilobytes it's neutral. At 2 megabytes — half of L2 — BOTH C S peaks at plus 35 percent. But at 4 megabytes, equal to total T4 L2 capacity, Foreground starts self-evicting and dot C S actually gets slightly worse by minus 1.2 to minus 1.3 percent! At 8 megabytes it's negligible and overlap drops to around 70 percent. Second, on the right, when Background reuses a tiny 1-megabyte buffer for 512 passes, LOAD C S tanks Background throughput from 300.5 down to 240.6 gigabytes per second — almost 20 percent slower! While BOTH C S spikes to 464.8 gigabytes per second logical, showing a sub-additive interaction."
+    },
+    {
+      "id": "13_interaction_audit",
+      "chapter": "2×2 Summary & Forensic Carryover Catch",
+      "title": "All 22 Runs + A Huge Audit Discovery",
+      "subtitle": "Unflushed L2 state between trials explains LOAD_CS's bimodal 3.3 ms vs 4.13 ms jump",
+      "kicker": "PART 4 · FORENSIC AUDIT",
+      "narration_display": "Here is the bird's-eye view of the 2-by-2 interaction contrast, delta_int, across all 22 confirmation runs: green bars to the left mean strong super-additive synergy, gray near zero is our 0-percent write control, and rose to the right is the reuse-heavy sub-additive regime. Now here is the coolest catch from our own code audit: why was LOAD_CS so bimodal in stage4_main? Because prime_fg only primes the 2-megabyte Foreground buffer — it never flushes the other half of the 4-megabyte L2 cache between randomized modes! When LOAD_CS runs right after another LOAD_CS trial, 100 percent of trials jump to 4.13 milliseconds — matching DEFAULT! Right after BOTH_CS, only 4.5 percent spike. That means in clean steady state, LOAD_CS is essentially zero and BOTH_CS's true synergy is even stronger, around 38 percent!",
+      "narration_tts": "Here is the bird's-eye view of the 2-by-2 interaction contrast, delta int, across all 22 confirmation runs: green bars to the left mean strong super-additive synergy, gray near zero is our 0-percent write control, and rose to the right is the reuse-heavy sub-additive regime. Now here is the coolest catch from our own code audit: why was LOAD C S so bimodal in stage4 main? Because prime fg only primes the 2-megabyte Foreground buffer — it never flushes the other half of the 4-megabyte L2 cache between randomized modes! When LOAD C S runs right after another LOAD C S trial, 100 percent of trials jump to 4.13 milliseconds — matching DEFAULT! Right after BOTH C S, only 4.5 percent spike. That means in clean steady state, LOAD C S is essentially zero and BOTH C S's true synergy is even stronger, around 38 percent!"
+    },
+    {
+      "id": "14_colab_walkthrough",
+      "chapter": "How to Run It on Google Colab",
+      "title": "Reproduce Everything on Colab (Zero Zip Uploads!)",
+      "subtitle": "Just upload colab/CacheQoS_Fresh_Run.ipynb, select Tesla T4, and click Run all",
+      "kicker": "PART 5 · COLAB DEMO",
+      "narration_display": "Want to run this yourself for free? You don't need to upload any zip files! Just upload one notebook — colab/CacheQoS_Fresh_Run.ipynb — into Google Colab, switch Runtime to Tesla T4 GPU, and hit Run all. Cell 1 optionally mounts Google Drive so results survive disconnects and checks nvidia-smi and nvcc. Cell 2 writes all four verbatim CUDA files plus analyze_and_export.py straight from embedded text and verifies their exact SHA-256 hashes. Cell 3 compiles for sm_75 and runs cuobjdump to assert LDG.E.EF.SYS and STG.E.EF.SYS exist. Cell 4 gives one toggle: FAST_DEMO runs in about 68 seconds, while FULL_CONFIRM reproduces all 22 runs. Cell 5 exports dashboard_data.json — and Cell 6 renders the exact sanity plots you see right here from our verified December 19th live T4 run!",
+      "narration_tts": "Want to run this yourself for free? You don't need to upload any zip files! Just upload one notebook — Cache QoS Fresh Run dot I-P-Y-N-B — into Google Colab, switch Runtime to Tesla T4 GPU, and hit Run all. Cell 1 optionally mounts Google Drive so results survive disconnects and checks nvidia S-M-I and N-V-C-C. Cell 2 writes all four verbatim CUDA files plus analyze and export dot P-Y straight from embedded text and verifies their exact SHA-256 hashes. Cell 3 compiles for S M 75 and runs cue-obj-dump to assert L-D-G dot E dot E-F dot sys and S-T-G dot E dot E-F dot sys exist. Cell 4 gives one toggle: FAST DEMO runs in about 68 seconds, while FULL CONFIRM reproduces all 22 runs. Cell 5 exports dashboard data dot json — and Cell 6 renders the exact sanity plots you see right here from our verified December 19th live T4 run!"
+    },
+    {
+      "id": "15_studio_demo",
+      "chapter": "CacheQoS Studio Web App Demo",
+      "title": "Explore Offline in CacheQoS Studio (Zero Backend)",
+      "subtitle": "React + Vite + Tailwind + Recharts — loads frozen archive OR your own Colab JSON",
+      "kicker": "PART 5 · INTERACTIVE APP",
+      "narration_display": "After Colab finishes — or even on a laptop with zero GPU — you can explore every single number in CacheQoS Studio, our offline React, Vite, Tailwind, and Recharts web app inside frontend/. Launch it with one command: npm run preview --prefix frontend -- --port 4173. It opens directly onto five tabs: GPU Live Replay with the 40-SM grid and live round scrubber; 2-by-2 Factorial and Boundary Lab covering every chart; PTX to SASS ISA Proof with highlighted .EF assembly; the Cache Policy Advisor that recommends BOTH_CS, LOAD_CS, or avoiding .cs from real data; and the SHA-256 Reproducibility Auditor showing 102 out of 102 verified files. Click 'Load Colab JSON' in the header to swap in your own dashboard_data.json instantly!",
+      "narration_tts": "After Colab finishes — or even on a laptop with zero GPU — you can explore every single number in Cache QoS Studio, our offline React, Vite, Tailwind, and Recharts web app inside frontend. Launch it with one command: N-P-M run preview prefix frontend port 4173. It opens directly onto five tabs: GPU Live Replay with the 40-SM grid and live round scrubber; 2-by-2 Factorial and Boundary Lab covering every chart; PTX to SASS ISA Proof with highlighted E-F assembly; the Cache Policy Advisor that recommends BOTH C S, LOAD C S, or avoiding dot C S from real data; and the SHA-256 Reproducibility Auditor showing 102 out of 102 verified files. Click Load Colab JSON in the header to swap in your own dashboard data dot json instantly!"
+    },
+    {
+      "id": "16_cheatsheet",
+      "chapter": "Team Cheat Sheet & Next Steps",
+      "title": "60-Second Cheat Sheet & Honest Scope",
+      "subtitle": "Everything you need to explain CacheQoS confidently to anyone",
+      "kicker": "WRAP-UP",
+      "narration_display": "To wrap up, here is the 30-second cheat sheet for anyone on our team. Number one: CacheQoS tests PTX streaming cache hints — .cs — on a Tesla T4 to reduce L2 interference between concurrent streams. Number two: .cs is an evict-first hint, lowered to LDG.E.EF.SYS and STG.E.EF.SYS — never call it hardware cache isolation. Number three: under write-active streaming against a half-L2 Foreground kernel, apply .cs to BOTH loads and stores together — BOTH_CS cuts both P50 and P95 by 35 percent and holds strong on Embedding-Bag even with a 1-millisecond head-start. Number four: avoid .cs when Foreground reaches or exceeds L2 capacity or Background reuses L2 heavily. Number five: results are single-device T4 only, and our best next experiment is adding a full L2 flush between trials. Thanks for watching — feel free to share this video with the whole team!",
+      "narration_tts": "To wrap up, here is the 30-second cheat sheet for anyone on our team. Number one: Cache QoS tests PTX streaming cache hints — dot C S — on a Tesla T4 to reduce L2 interference between concurrent streams. Number two: dot C S is an evict-first hint, lowered to L-D-G dot E dot E-F dot sys and S-T-G dot E dot E-F dot sys — never call it hardware cache isolation. Number three: under write-active streaming against a half-L2 Foreground kernel, apply dot C S to BOTH loads and stores together — BOTH C S cuts both P50 and P95 by 35 percent and holds strong on Embedding-Bag even with a 1-millisecond head-start. Number four: avoid dot C S when Foreground reaches or exceeds L2 capacity or Background reuses L2 heavily. Number five: results are single-device T4 only, and our best next experiment is adding a full L2 flush between trials. Thanks for watching — feel free to share this video with the whole team!"
+    }
+  ]
+}

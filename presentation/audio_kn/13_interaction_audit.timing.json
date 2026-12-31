@@ -1,0 +1,42 @@
+{
+  "id": "13_interaction_audit",
+  "duration_sec": 46.992,
+  "sentences": [
+    {
+      "start_sec": 0.1,
+      "duration_sec": 10.3225965,
+      "end_sec": 10.4225965,
+      "text": "\u0c87\u0ca6\u0cc1 \u0c8e\u0cb2\u0ccd\u0cb2 22 confirmation runs \u0ca6\u0cc1 \u0ca1\u0cc6\u0cb2\u0ccd\u0c9f\u0cbe \u0c87\u0c82\u0c9f\u0ccd overview: green left \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 super additive synergy, gray \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 0 percent null control, rose right \u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 reuse heavy sub additive!"
+    },
+    {
+      "start_sec": 10.3725965,
+      "duration_sec": 11.5384619,
+      "end_sec": 21.9110584,
+      "text": "\u0c88\u0c97 \u0ca8\u0cae\u0ccd\u0cae code audit \u0c85\u0cb2\u0ccd\u0cb2\u0cbf \u0cb8\u0cbf\u0c95\u0ccd\u0c95\u0cbf\u0ca6 \u0c92\u0c82\u0ca6\u0cc1 huge catch: stage4 main \u0c85\u0cb2\u0ccd\u0cb2\u0cbf \u0cb2\u0ccb\u0ca1\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd \u0caf\u0cbe\u0c95\u0cc6 3.3 milliseconds \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 4.13 milliseconds \u0ca8\u0ca1\u0cc1\u0cb5\u0cc6 jump \u0c86\u0c97\u0ccd\u0ca4\u0cbe \u0c87\u0ca4\u0ccd\u0ca4\u0cc1?"
+    },
+    {
+      "start_sec": 21.9110584,
+      "duration_sec": 6.5745194,
+      "end_sec": 28.4855778,
+      "text": "\u0caf\u0cbe\u0c95\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 prime fg \u0cac\u0cb0\u0cc0 2 megabyte \u0c8e\u0cab\u0ccd \u0c9c\u0cbf buffer \u0ca8 prime \u0cae\u0cbe\u0ca1\u0cc1\u0ca4\u0ccd\u0ca4\u0cc6, full 4 megabyte \u0c8e\u0cb2\u0ccd \u0c9f\u0cc1 flush \u0cae\u0cbe\u0ca1\u0cb2\u0ccd\u0cb2!"
+    },
+    {
+      "start_sec": 28.4855779,
+      "duration_sec": 7.3677887,
+      "end_sec": 35.8533666,
+      "text": "\u0c87\u0ca8\u0ccd\u0ca8\u0cca\u0c82\u0ca6\u0cc1 \u0cb2\u0ccb\u0ca1\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd trial \u0c86\u0ca6\u0ccd\u0cae\u0cc7\u0cb2\u0cc6 \u0cac\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 100 percent trials 4.13 milliseconds \u2014 \u0ca1\u0cbf\u0cab\u0cbe\u0cb2\u0ccd\u0c9f\u0ccd \u0c97\u0cc6 equal!"
+    },
+    {
+      "start_sec": 35.8533666,
+      "duration_sec": 3.8461539,
+      "end_sec": 39.6995205,
+      "text": "\u0cac\u0ccb\u0ca4\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd \u0c86\u0ca6\u0ccd\u0cae\u0cc7\u0cb2\u0cc6 \u0cac\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 \u0cac\u0cb0\u0cc0 4.5 percent spike!"
+    },
+    {
+      "start_sec": 39.6995206,
+      "duration_sec": 7.2475964,
+      "end_sec": 46.947117,
+      "text": "\u0c85\u0c82\u0ca6\u0ccd\u0cb0\u0cc6 clean steady state \u0c85\u0cb2\u0ccd\u0cb2\u0cbf \u0cb2\u0ccb\u0ca1\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd nearly zero, \u0cae\u0ca4\u0ccd\u0ca4\u0cc1 \u0cac\u0ccb\u0ca4\u0ccd \u0cb8\u0cbf \u0c8e\u0cb8\u0ccd actual synergy around 38 percent!"
+    }
+  ]
+}
