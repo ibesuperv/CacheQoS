@@ -16,6 +16,11 @@ __pycache__/
 *.lof
 *.lot
 
+# Presentation & Report folders (kept locally only)
+presentation/
+report/
+report_cacheqos/
+
 # OS / Editor
 .DS_Store
 Thumbs.db

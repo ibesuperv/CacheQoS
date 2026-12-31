@@ -37,7 +37,7 @@ An empirical 2×2 factorial CUDA study of PTX load/store streaming hints (`.cs`)
 Prerequisites: **Node.js** installed locally.
 
 ```bash
-cd "New folder"
+cd frontend
 npm install --legacy-peer-deps
 npm run dev
 ```
@@ -55,8 +55,6 @@ npm run dev
 │   ├── CacheQoS_Fresh_Run.ipynb     # Self-contained 6-cell Colab notebook (zero zip uploads)
 │   ├── analyze_and_export.py        # Standalone Python analyzer -> dashboard_data.json
 │   └── src/                         # 4 CUDA C++17 benchmarks (stage4, write_pressure, embedding_bag, headstart)
-├── New folder/                      # Interactive React + Vite + Recharts UI
-├── presentation/                    # Examiner PowerPoint decks & build scripts
-├── report_cacheqos/                 # 34-page RVCE LaTeX report & print-ready figures
-└── OLD/                             # Original frozen T4 archive (read-only)
+├── frontend/                      # Interactive React + Vite + Recharts UI
+└── OLD/                           # Original frozen T4 archive (read-only)
 ```
